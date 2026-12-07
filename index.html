@@ -31,6 +31,11 @@ label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}input,sele
 </form>
 <section class="card"><h2>Riwayat di perangkat ini</h2><div id="report"></div></section>
 </main>
+<script id="database-schema" type="application/json">{
+  "Rekap Audit": ["ID Audit","Tanggal","NIP","Nama Karyawan","Outlet","Penilai","Posisi","Grade","Poin Kompetensi Dinilai","Total Kompetensi","Skor Rata-rata","Target Rata-rata","Kompetensi di Bawah Target","Kompetensi Skor 0","Station Dikuasai","Target Station","Penawaran Diterima","Kepatuhan Pelayanan","Status Compliance","Referensi Compliance","Referensi Uji Kompetensi","Berkas Cash Holder","Catatan Audit","Poin Wajib Foto","Foto Terlampir","Laporan Foto","Waktu Sinkron"],
+  "Detail Audit": ["ID Audit","Kode Poin","Tanggal","NIP","Nama Karyawan","Outlet","Penilai","Posisi","Grade","Kelompok","Poin Audit","Observasi","Jam","Skor","Target","Hasil","Produk Ditawarkan","Produk Dibeli","Catatan Poin","Foto Terlampir"]
+}
+</script>
 <script id="rubric" type="application/json">
 {
   "rubrics": {
@@ -1474,7 +1479,10 @@ function renderHistory() {
       esc([fields.outlet, fields.date, fields.assessor].filter(Boolean).join(" · ")) +
       '</p><div class="actions"><button type="button" data-open="' + esc(id) + '">Buka</button>' +
       '<button type="button" data-export="' + esc(id) + '">Ekspor CSV</button>' +
-      '<button type="button" data-export-proof="' + esc(id) + '">Unduh laporan foto</button></div></div>';
+      '<button type="button" data-export-proof="' + esc(id) + '">Unduh laporan foto</button></div>' +
+      '<details><summary>Ekspor untuk Google Sheets</summary><div class="actions">' +
+      '<button type="button" data-sheet="summary" data-audit="' + esc(id) + '">CSV Rekap Audit</button>' +
+      '<button type="button" data-sheet="details" data-audit="' + esc(id) + '">CSV Detail Audit</button></div></details></div>';
   }).join("") : '<p>Audit yang disimpan akan muncul di sini.</p>';
 }
 
@@ -1489,6 +1497,7 @@ function render(preservePanels = false) {
   $("#identity").innerHTML =
     input(cashier ? "Nama Cashier" : "Nama karyawan", "fields.name", fields.name, "text", true) +
     input("Outlet", "fields.outlet", fields.outlet, "text", true) +
+    input("NIP (opsional)", "fields.nip", fields.nip) +
     input("Nama penilai", "fields.assessor", fields.assessor, "text", true) +
     input("Tanggal audit", "fields.date", fields.date, "date", true) +
     (cashier ? input("Jam observasi", "fields.time", fields.time, "time") : "") +
@@ -1509,7 +1518,7 @@ function auditRows(audit) {
   const {role, fields, values} = audit;
   const rows = [
     ["Audit Outlet Martabak Djoeragan"], ["Jenis audit", role],
-    ["Nama", fields.name], ["Outlet", fields.outlet], ["Penilai", fields.assessor],
+    ["Nama", fields.name], ["NIP", fields.nip], ["Outlet", fields.outlet], ["Penilai", fields.assessor],
     ["Tanggal", fields.date], ["Grade", fields.grade],
   ];
   if (role === "Cashier") {
@@ -1571,13 +1580,15 @@ function auditFilename(audit) {
 }
 
 function exportAudit(audit) {
-  const rows = auditRows(audit);
-  const csv = rows.map(row => row.map(value => {
+  download(new Blob(["\ufeff",csvRows(auditRows(audit))], {type:"text/csv;charset=utf-8"}), auditFilename(audit) + ".csv");
+}
+
+function csvRows(rows) {
+  return rows.map(row => row.map(value => {
     let cell = String(value ?? "");
     if (/^[\s]*[=+@-]|^[\t\r\n]/.test(cell)) cell = "'" + cell;
     return '"' + cell.replaceAll('"','""') + '"';
   }).join(",")).join("\r\n");
-  download(new Blob(["\ufeff",csv], {type:"text/csv;charset=utf-8"}), auditFilename(audit) + ".csv");
 }
 
 function handleField(event) {
@@ -1675,7 +1686,7 @@ function hasUnsavedAudit() {
   const saved = state.history.find(item => item.id === audit.id);
   if (saved) return JSON.stringify(saved) !== JSON.stringify(audit);
   return Boolean(audit.fields.name || audit.fields.outlet || audit.fields.assessor ||
-    audit.fields.time || Object.keys(audit.values).length || Object.keys(audit.photos ?? {}).length);
+    audit.fields.time || audit.fields.nip || Object.keys(audit.values).length || Object.keys(audit.photos ?? {}).length);
 }
 $("#new").addEventListener("click", () => {
   if (hasUnsavedAudit() && !window.confirm("Mulai audit baru dan hapus draf aktif yang belum masuk riwayat?")) return;
@@ -1685,6 +1696,12 @@ $("#new").addEventListener("click", () => {
   document.querySelector('[data-path="fields.name"]').focus();
 });
 $("#report").addEventListener("click", event => {
+  const sheetButton = event.target.closest("[data-sheet]");
+  if (sheetButton) {
+    const audit = state.history.find(item => item.id === sheetButton.dataset.audit);
+    if (audit) downloadSheetRows(audit, sheetButton.dataset.sheet);
+    return;
+  }
   const button = event.target.closest("[data-open], [data-export], [data-export-proof]");
   if (!button) return;
   const record = state.history.find(audit => audit.id === (button.dataset.open ?? button.dataset.export ?? button.dataset.exportProof));
@@ -1902,6 +1919,73 @@ async function exportPhotoReport(audit) {
     '<h1>Laporan Audit Mardjoe</h1><table>' + table + '</table><h2>Bukti foto per poin</h2>' +
     (sections.join("") || "<p>Belum ada poin yang diuji.</p>") + "</html>";
   download(new Blob([html], {type:"text/html;charset=utf-8"}), auditFilename(audit) + "_Bukti_Foto.html");
+}
+
+function databaseRows(audit) {
+  const {id, role, fields, values} = audit;
+  const identity = [fields.date, fields.nip, fields.name, fields.outlet, fields.assessor, role, fields.grade];
+  const operations = role !== "Cashier" ? operationsSummary(audit) : null;
+  const cashier = operations ? null : cashierSummary(values);
+  const proofPoints = evidencePoints(audit);
+  const photoCount = proofPoints.filter(({path}) => audit.photos?.[path]).length;
+  const number = value => Number(value.replace(",", "."));
+  const summary = [id, ...identity,
+    operations?.scored, operations?.total, operations?.scored === operations?.total && operations ? number(operations.score) : "",
+    operations && number(operations.target), operations?.below, operations?.zero, operations?.stationCount,
+    operations?.stationTarget, cashier?.upsell, cashier?.service, values.compliance, values.reference || values.complianceRef,
+    values.competencyRef, values.cashHolder, values.notes, proofPoints.length, photoCount, "", "",
+  ];
+  const details = [];
+  function add(path, category, title, observation, time, score, target, result, offered, bought, note) {
+    details.push([id, path, ...identity, category, title, observation, time, score, target, result,
+      offered, bought, note, audit.photos?.[path] ? "Ya" : ""]);
+  }
+
+  if (operations) {
+    for (const section of rubric.rubrics[role].sections) {
+      for (const item of section.items) {
+        const path = "score_" + item.id;
+        const raw = values[path];
+        const score = hasScore(raw) ? Number(raw) : "";
+        const target = item.targets[fields.grade];
+        add(path, section.title, item.title, "", "", score, target,
+          score === "" ? "Belum diuji" : score >= target ? "V" : "X", "", "", values["note_" + item.id]);
+      }
+    }
+    rubric.stations.forEach((title, index) => {
+      const path = "station_" + index;
+      add(path, "Station", title, "", "", "", "", values[path] || "Belum diuji", "", "", values["stationNote_" + index]);
+    });
+  } else {
+    for (let number = 1; number <= rubric.upsellingObservations; number++) {
+      const prefix = "up_" + number + "_";
+      const path = prefix + "outcome";
+      if (!values[path]) continue;
+      const {score, result} = {none:{score:0,result:"Tidak menawarkan"},
+        declined:{score:0.5,result:"Ditawari, ditolak"}, bought:{score:1,result:"Ditawari, dibeli"}}[values[path]];
+      add(path, "Upselling", "Penawaran produk", number, values[prefix + "time"], score, "", result,
+        values[prefix + "offered"], values[prefix + "bought"], "");
+    }
+    for (let number = 1; number <= rubric.serviceObservations; number++) {
+      rubric.activities.forEach((title, index) => {
+        const path = "service_" + number + "_" + index;
+        const result = values[path];
+        if (result) add(path, "Standar pelayanan", title, number, fields.time, "", "", result, "", "", "");
+      });
+    }
+  }
+  return {summary, details};
+}
+
+const databaseColumns = JSON.parse(document.querySelector("#database-schema").textContent);
+
+function downloadSheetRows(audit, table) {
+  const rows = databaseRows(audit);
+  const info = table === "summary" ? ["Rekap Audit", [rows.summary]] : ["Detail Audit", rows.details];
+  const [tab, records] = info;
+  const output = [databaseColumns[tab], ...records];
+  download(new Blob(["\ufeff", csvRows(output)], {type:"text/csv;charset=utf-8"}),
+    auditFilename(audit) + "_" + tab.replace(" ", "_") + ".csv");
 }
 
 render();
