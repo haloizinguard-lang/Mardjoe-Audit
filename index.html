@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#822c16">
+<title>Audit Outlet · Martabak Djoeragan</title>
+<style>
+:root{color-scheme:light;--ink:#301f18;--muted:#695a53;--rust:#9e351b;--soft:#fff1e8;--line:#e8dbd2;--paper:#faf6f1;--green:#16623f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #bc601f;outline-offset:3px}[hidden]{display:none!important}
+.shell{width:min(100% - 32px,1040px);margin-inline:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.top .shell{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;line-height:1.25}.mark{border-radius:12px;background:var(--rust);color:#fff;padding:9px 10px;font:700 20px Georgia,serif}.status{font-size:13px;color:var(--muted);text-align:right}
+.hero{background:radial-gradient(ellipse at 100% 0,#ad4924 0,transparent 58%),#752812;color:white;padding:34px 0 29px}.hero h1{font:700 clamp(33px,6vw,52px)/1.05 Georgia,serif;margin:0 0 10px}.hero p{margin:0;color:#ffebe0}
+main{padding:24px 0 60px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3vw,24px);margin-bottom:16px;min-width:0;box-shadow:0 3px 14px #63311908}.card h2{font-size:21px;line-height:1.2;margin:0 0 14px}.card h3{font-size:17px;margin:0}.muted,.card p{color:var(--muted)}.card p{margin:8px 0}.types,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.types button,.options button,.actions button{background:white;color:var(--ink);border:1px solid #cdb9ac;border-radius:10px;min-height:46px;padding:7px 12px;font-weight:700}.types button[aria-pressed=true],.options button[aria-pressed=true],.actions .primary{color:white;background:var(--rust);border-color:var(--rust)}.types button:hover,.options button:hover,.actions button:hover{box-shadow:inset 0 0 0 1px var(--rust)}
+label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid #cdb9ac;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;font-weight:400}textarea{resize:vertical}small{font-size:13px}legend{font-weight:700}fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:7px}.options button{padding-inline:3px}.row{border-top:1px solid var(--line);padding:15px 0}.row:last-child{padding-bottom:0}.row-header{display:flex;gap:10px;align-items:start;justify-content:space-between}.badge{flex-shrink:0;border-radius:999px;background:var(--soft);color:#802d19;padding:3px 8px;font-size:13px;font-weight:700}.badge.good{background:#e4f4ea;color:var(--green)}details summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}details[open]>summary{margin-bottom:7px}.hint{font-size:14px;background:var(--paper);border-radius:8px;padding:9px 11px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:16px;align-items:start}.side{position:sticky;top:14px}.metrics{display:grid;gap:12px;margin:0}.metrics div{border-bottom:1px solid var(--line);padding-bottom:8px}.metrics dt{font-size:13px;color:var(--muted)}.metrics dd{margin:0;font-size:23px;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.error{color:#a32a25!important}.intro{margin-bottom:13px!important}.status.warn{color:#a32a25}#report .row{padding-top:14px}
+@media(max-width:750px){.layout{display:flex;flex-direction:column}.layout>div,.side{width:100%}.side{position:static;order:-1}.metrics{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}.metrics dd{font-size:19px}.hero{padding:28px 0 23px}}
+@media(max-width:460px){.shell{width:calc(100% - 24px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:1fr}.row-header{flex-wrap:wrap}.card{border-radius:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="brand"><span class="mark" aria-hidden="true">M</span><span>Martabak Djoeragan</span></div><div class="status" id="status" role="status">Draf di perangkat ini</div></div></header>
+<div class="hero"><div class="shell"><h1>Audit Outlet</h1><p>Audit kompetensi Crew dan Captain serta observasi Cashier.</p></div></div>
+<main class="shell">
+<section class="card"><div class="row-header"><h2>Jenis audit</h2><div class="actions" style="margin:0 0 10px"><button id="new" type="button">Audit baru</button></div></div><div class="types" id="types" role="group" aria-label="Jenis audit"></div></section>
+<form id="form">
+<section class="card"><h2>Identitas audit</h2><div class="grid" id="identity"></div></section>
+<div class="layout">
+<div id="content"></div>
+<aside class="card side"><h2>Ringkasan</h2><dl class="metrics" id="metrics" aria-live="polite"></dl><p id="summaryNote"></p><div class="actions"><button class="primary" type="submit">Simpan audit</button><button id="export" type="button">Ekspor CSV</button></div><p id="feedback" role="status"></p></aside>
+</div>
+</form>
+<section class="card"><h2>Riwayat di perangkat ini</h2><div id="report"></div></section>
+</main>
+<script id="rubric" type="application/json">
+{
+  "rubrics": {
+    "Crew": {
+      "sections": [
+        {
+          "title": "Penerimaan pesanan dan pelayanan",
+          "items": [
+            {
+              "id": 1,
+              "title": "Kemampuan Menerima Orderan",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan persiapan area kasir sebelum menerima order.",
+                "Sambut pelanggan sesuai standar dan siapkan alat kerja.",
+                "Dengarkan kebutuhan, klarifikasi pilihan, dan konfirmasi ulang order.",
+                "Ajarkan persiapan, sambutan, dan konfirmasi order. Minta rekan mempraktikkan kembali.",
+                "Tangani perubahan order saat antrean ramai sesuai SOP dan batas kewenangan."
+              ]
+            },
+            {
+              "id": 2,
+              "title": "Kemampuan Upselling",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan varian produk, ukuran, dan pilihan tambahan.",
+                "Jelaskan deskripsi produk dan bedanya dengan pilihan lain kepada pelanggan.",
+                "Tawarkan upgrade yang sesuai dengan kebutuhan pelanggan.",
+                "Ajarkan cara menjelaskan produk dan menawarkan upgrade. Minta rekan mempraktikkan kembali.",
+                "Berikan alternatif upgrade yang relevan saat pilihan pelanggan habis atau melebihi anggaran."
+              ]
+            },
+            {
+              "id": 3,
+              "title": "Kemampuan Penginputan POS Kasir",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan struktur menu dan fungsi dasar di ESB POS.",
+                "Masukkan item, varian, jumlah, dan informasi transaksi dengan tepat.",
+                "Cek ulang kesesuaian input dan validasi data pelanggan saat dibutuhkan.",
+                "Ajarkan input transaksi dan verifikasi order di ESB POS. Minta rekan mempraktikkan kembali.",
+                "Tangani varian salah input dan tempuh koreksi atau eskalasi sesuai SOP."
+              ]
+            },
+            {
+              "id": 4,
+              "title": "Kemampuan Menerima Pembayaran",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan prosedur metode bayar yang berlaku di outlet.",
+                "Peragakan verifikasi pembayaran tunai atau nontunai dengan aman.",
+                "Hitung nominal uang dan kembalian dengan tepat. Verifikasi transaksi nontunai.",
+                "Ajarkan verifikasi pembayaran dan penghitungan kembalian. Minta rekan mempraktikkan kembali.",
+                "Tangani pembayaran dengan status belum terkonfirmasi sesuai prosedur outlet."
+              ]
+            },
+            {
+              "id": 5,
+              "title": "Kemampuan Menyerahkan Pesanan",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan urutan penyerahan pesanan kepada pelanggan.",
+                "Cocokkan nama atau nomor order dengan pesanan yang akan diserahkan.",
+                "Kemas pesanan dengan rapi dan aman sebelum diserahkan.",
+                "Ajarkan pencocokan order, pengemasan, dan serah terima. Minta rekan mempraktikkan kembali.",
+                "Tangani label atau isi pesanan yang berbeda sebelum pesanan diserahkan."
+              ]
+            },
+            {
+              "id": 6,
+              "title": "Kedisiplinan & Kepatuhan SOP *",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan aturan disiplin dan SOP yang berlaku di stasiunnya.",
+                "Peragakan persiapan area dan pelaksanaan SOP dasar sesuai jadwal.",
+                "Jalankan aturan disiplin dan SOP secara konsisten saat shift.",
+                "Ajarkan penerapan disiplin dan SOP pada stasiun. Minta rekan mempraktikkan kembali.",
+                "Identifikasi pelanggaran berulang dan tentukan koreksi serta eskalasi."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Persiapan produk dan area",
+          "items": [
+            {
+              "id": 7,
+              "title": "Kemampuan Membuat Adonan Manis",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Kenali bahan, mutu bahan, dan gramasi standar adonan manis.",
+                "Timbang dan campur bahan sesuai gramasi, termasuk saat jumlah adonan berubah.",
+                "Aduk dengan teknik yang tepat dan cek konsistensi hasil sesuai SOP.",
+                "Ajarkan penimbangan, pengadukan, dan cek adonan manis. Minta rekan mempraktikkan kembali.",
+                "Diagnosis adonan manis menggumpal atau terlalu encer, lalu tentukan penanganan sesuai SOP."
+              ]
+            },
+            {
+              "id": 8,
+              "title": "Kemampuan Membuat Adonan Asin",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Kenali bahan, mutu bahan, dan gramasi standar adonan asin.",
+                "Timbang dan campur bahan sesuai gramasi, termasuk saat jumlah adonan berubah.",
+                "Aduk dengan teknik yang tepat dan cek konsistensi hasil sesuai SOP.",
+                "Ajarkan penimbangan, pengadukan, dan cek adonan asin. Minta rekan mempraktikkan kembali.",
+                "Diagnosis tekstur adonan asin yang tidak sesuai, lalu tentukan penanganan sesuai SOP."
+              ]
+            },
+            {
+              "id": 9,
+              "title": "Kemampuan Mempersiapkan Daun Bawang",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih daun bawang berkualitas dan jelaskan alasannya.",
+                "Bersihkan daun bawang mengikuti prosedur pencucian bahan.",
+                "Potong daun bawang dengan ukuran yang konsisten sesuai standar.",
+                "Ajarkan seleksi, pencucian, dan pemotongan daun bawang. Minta rekan mempraktikkan kembali.",
+                "Tangani bahan yang layu atau hasil potongan yang menyimpang sesuai SOP."
+              ]
+            },
+            {
+              "id": 10,
+              "title": "Kemampuan Mempersiapkan Pandan",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih pandan berkualitas dan jelaskan alasannya.",
+                "Bersihkan pandan mengikuti prosedur pencucian bahan.",
+                "Olah pandan sesuai prosedur dan cek hasilnya sebelum dipakai.",
+                "Ajarkan seleksi, pencucian, dan pengolahan pandan. Minta rekan mempraktikkan kembali.",
+                "Tangani hasil olahan pandan yang menyimpang dari standar sesuai SOP."
+              ]
+            },
+            {
+              "id": 11,
+              "title": "Kemampuan Produksi Kuah",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Sebutkan gramasi kuah dan cara mengukur bahan.",
+                "Pilih bahan baku kuah yang layak sesuai standar outlet.",
+                "Masak kuah sesuai SOP dan cek mutu sebelum dikemas.",
+                "Ajarkan penakaran bahan, pemilihan bahan, dan produksi kuah. Minta rekan mempraktikkan kembali.",
+                "Diagnosis penyimpangan rasa atau konsistensi kuah dan tentukan tindakan sesuai SOP."
+              ]
+            },
+            {
+              "id": 12,
+              "title": "Kemampuan Menyiapkan Acar",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Kenali bahan acar berkualitas sebelum diproses.",
+                "Bersihkan dan potong bahan acar dengan ukuran yang sesuai.",
+                "Kemas acar dengan benar dan periksa kerapian serta kebersihan.",
+                "Ajarkan seleksi, pencucian, pemotongan, dan pengemasan acar. Minta rekan mempraktikkan kembali.",
+                "Tangani bahan atau hasil acar yang menyimpang dari standar sesuai SOP."
+              ]
+            },
+            {
+              "id": 13,
+              "title": "Kemampuan Packaging Kuah",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih kemasan kuah sesuai standar produk.",
+                "Ukur porsi kuah dengan tepat sebelum dikemas.",
+                "Kemas kuah dengan rapi dan cek penutup atau kebocoran.",
+                "Ajarkan pemilihan kemasan, takaran, dan cek kebocoran kuah. Minta rekan mempraktikkan kembali.",
+                "Telusuri penyebab kebocoran berulang dan tentukan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 14,
+              "title": "Kemampuan Prepare Area Depan",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan susunan alat dan bahan di area depan.",
+                "Tata peralatan dan bahan baku sesuai susunan stasiun.",
+                "Siapkan peralatan, mesin, dan topping hingga siap digunakan.",
+                "Ajarkan penataan dan pemeriksaan kesiapan area depan. Minta rekan mempraktikkan kembali.",
+                "Tentukan prioritas persiapan saat peralatan atau bahan belum siap menjelang buka."
+              ]
+            },
+            {
+              "id": 15,
+              "title": "Kemampuan Memotong Keju",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih keju berkualitas sebelum dipotong.",
+                "Pilih dan gunakan alat pemotong keju yang tepat.",
+                "Potong keju sesuai ukuran dan teknik kerja yang ditetapkan.",
+                "Ajarkan pemilihan alat dan teknik pemotongan keju. Minta rekan mempraktikkan kembali.",
+                "Telusuri penyebab hasil potong tidak konsisten dan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 16,
+              "title": "Kemampuan Melipat Box",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Pilih ukuran dan kondisi box sesuai produk.",
+                "Lipat box dengan presisi sampai bentuknya rapi dan kokoh.",
+                "Lipat beberapa box dengan cepat sambil menjaga presisi.",
+                "Ajarkan pemilihan box dan teknik lipat yang presisi. Minta rekan mempraktikkan kembali.",
+                "Tangani lipatan yang mudah lepas atau hambatan persiapan box saat volume naik."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Produksi martabak",
+          "items": [
+            {
+              "id": 17,
+              "title": "Kemampuan Memasak Martabak Manis",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan tekstur adonan yang baik, standar api dan takaran per ukuran.",
+                "Tuang adonan sesuai porsi dan ratakan di seluruh permukaan loyang.",
+                "Nilai kematangan dan angkat martabak dari loyang tanpa merusaknya.",
+                "Ajarkan takaran, pengaturan api, cek kematangan, dan pengangkatan martabak manis. Minta rekan mempraktikkan kembali.",
+                "Identifikasi penyebab kematangan tidak merata dan tentukan koreksi proses sesuai SOP."
+              ]
+            },
+            {
+              "id": 18,
+              "title": "Kemampuan Membentuk Kulit Martabak Asin",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan ciri dan penyiapan bulatan adonan asin.",
+                "Peragakan pengulenan atau pengipasan kulit sesuai teknik.",
+                "Bentuk kulit dengan gerakan yang lancar dan hasil merata.",
+                "Ajarkan penyiapan bulatan dan teknik membentuk kulit asin. Minta rekan mempraktikkan kembali.",
+                "Diagnosis kulit mudah sobek atau tidak merata dan tentukan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 19,
+              "title": "Kemampuan Memasak Martabak Asin",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan urutan dan standar proses memasak martabak asin.",
+                "Lipat martabak asin dengan teknik dan bentuk yang sesuai.",
+                "Masak martabak asin dan cek hasil kematangannya sebelum diserahkan.",
+                "Ajarkan teknik melipat, memasak, dan cek kematangan martabak asin. Minta rekan mempraktikkan kembali.",
+                "Tentukan koreksi saat lipatan terbuka atau hasil matang tidak merata sesuai SOP."
+              ]
+            },
+            {
+              "id": 20,
+              "title": "Kemampuan Penopingan Martabak Manis",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Kenali jenis topping dan standar masing-masing menu.",
+                "Takar dan tata topping sesuai pesanan serta standar produk.",
+                "Selesaikan penopingan dengan cek ketepatan varian dan kerapian hasil.",
+                "Ajarkan penakaran, penataan, dan cek topping sesuai pesanan. Minta rekan mempraktikkan kembali.",
+                "Koreksi ketidaksesuaian topping tanpa mengabaikan standar produk atau pesanan."
+              ]
+            },
+            {
+              "id": 21,
+              "title": "Kemampuan Memotong Martabak Manis",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan pola dan jumlah potongan menurut ukuran martabak.",
+                "Potong dengan presisi mengikuti pola dan ukuran standar.",
+                "Potong beberapa pesanan dengan cepat sambil menjaga ketepatan.",
+                "Ajarkan pola dan teknik pemotongan martabak manis. Minta rekan mempraktikkan kembali.",
+                "Tentukan perbaikan saat hasil potong tidak konsisten dan cegah pengulangan."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Persediaan",
+          "items": [
+            {
+              "id": 22,
+              "title": "Kemampuan Menghitung Pemakaian Bahan Baku",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan cara menghitung pemakaian bahan baku.",
+                "Hitung pemakaian bahan dari data aktual dengan tepat.",
+                "Isi formulir pemakaian dan cocokkan angka dengan data pendukung.",
+                "Ajarkan penghitungan pemakaian dan pengisian formulir. Minta rekan mempraktikkan kembali.",
+                "Telusuri selisih pemakaian bahan dan tentukan tindak lanjut sesuai prosedur."
+              ]
+            },
+            {
+              "id": 23,
+              "title": "Kemampuan Order Bahan Baku",
+              "targets": {
+                "OJT": 1,
+                "C": 1,
+                "B": 2,
+                "A": 3
+              },
+              "evidence": [
+                "Jelaskan prosedur dan jadwal order bahan baku.",
+                "Hitung kebutuhan bahan menggunakan stok aktual dan kebutuhan outlet.",
+                "Isi formulir order secara akurat dan cek ulang sebelum diajukan.",
+                "Ajarkan penghitungan kebutuhan dan pengisian formulir order. Minta rekan mempraktikkan kembali.",
+                "Tentukan penyesuaian order saat kebutuhan dan stok aktual berbeda."
+              ]
+            },
+            {
+              "id": 24,
+              "title": "Kemampuan Input Barang Masuk",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan dokumen penerimaan dan proses input barang masuk.",
+                "Input jenis, jumlah, dan satuan barang sesuai dokumen penerimaan.",
+                "Selesaikan input tepat waktu dan cek data terhadap barang diterima.",
+                "Ajarkan verifikasi penerimaan dan input barang masuk. Minta rekan mempraktikkan kembali.",
+                "Tangani selisih jumlah atau satuan antara fisik dan dokumen penerimaan."
+              ]
+            },
+            {
+              "id": 25,
+              "title": "Kemampuan Stock Opname",
+              "targets": {
+                "OJT": 1,
+                "C": 2,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan tujuan dan alur pelaksanaan stock opname.",
+                "Hitung stok fisik sesuai satuan yang digunakan outlet.",
+                "Isi form stock opname dan cocokkan hasil dengan catatan sistem.",
+                "Ajarkan penghitungan fisik dan pencatatan stock opname. Minta rekan mempraktikkan kembali.",
+                "Telusuri selisih stok dan dokumentasikan koreksi atau eskalasinya."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Operasional dan kepatuhan",
+          "items": [
+            {
+              "id": 26,
+              "title": "Kontrol Operasional Shift *",
+              "targets": {
+                "OJT": 1,
+                "C": 1,
+                "B": 2,
+                "A": 3
+              },
+              "evidence": [
+                "Jelaskan tugas kontrol shift dan titik pemeriksaan yang digunakan.",
+                "Peragakan pengecekan kesiapan tim dan stasiun pada satu shift.",
+                "Pantau shift, catat penyimpangan, dan tindak lanjuti sesuai kewenangan.",
+                "Ajarkan kontrol kesiapan outlet dan serah terima shift. Minta rekan mempraktikkan kembali.",
+                "Atur ulang pembagian kerja saat personel kurang atau antrean menumpuk."
+              ]
+            },
+            {
+              "id": 27,
+              "title": "Membimbing & Mengarahkan Crew *",
+              "targets": {
+                "OJT": 1,
+                "C": 1,
+                "B": 2,
+                "A": 3
+              },
+              "evidence": [
+                "Jelaskan tugas tim dan alur penyampaian arahan.",
+                "Beri arahan kerja yang jelas pada satu tugas crew.",
+                "Cek pemahaman crew dan beri koreksi yang spesifik saat praktik.",
+                "Ajarkan pemberian arahan, koreksi, dan cek pemahaman crew. Minta rekan mempraktikkan kembali.",
+                "Tangani masalah kinerja crew yang berulang dengan arahan dan tindak lanjut terukur."
+              ]
+            },
+            {
+              "id": 28,
+              "title": "Kepatuhan & Pelaksanaan SOP Kerja *",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan SOP kerja yang berlaku di stasiunnya.",
+                "Peragakan langkah kritis SOP saat menjalankan tugas.",
+                "Terapkan SOP dan tunjukkan cara memeriksa kepatuhan saat shift.",
+                "Ajarkan pelaksanaan dan pengecekan kepatuhan SOP. Minta rekan mempraktikkan kembali.",
+                "Tentukan tindakan koreksi dan eskalasi saat terjadi penyimpangan SOP."
+              ]
+            },
+            {
+              "id": 29,
+              "title": "Disiplin, Sikap Kerja & Tanggung Jawab *",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan aturan ketepatan waktu, tanggung jawab, dan serah terima.",
+                "Tuntaskan tugas dan serah terima pekerjaan sesuai pembagian kerja.",
+                "Tunjukkan disiplin dan tanggung jawab secara konsisten pada bukti shift.",
+                "Ajarkan cara menjaga disiplin dan serah terima tanggung jawab. Minta rekan mempraktikkan kembali.",
+                "Tangani pola keterlambatan atau tugas tidak tuntas sesuai kewenangan."
+              ]
+            },
+            {
+              "id": 30,
+              "title": "Kualitas Kerja, Hygiene & Food Safety *",
+              "targets": {
+                "OJT": 2,
+                "C": 3,
+                "B": 3,
+                "A": 4
+              },
+              "evidence": [
+                "Kenali standar mutu, kebersihan, dan risiko kontaminasi di stasiun.",
+                "Peragakan higiene personal dan pemeriksaan mutu produk sesuai SOP.",
+                "Jaga kebersihan area, mutu hasil, dan pencegahan kontaminasi secara konsisten.",
+                "Ajarkan pemeriksaan mutu, higiene, dan pencegahan kontaminasi. Minta rekan mempraktikkan kembali.",
+                "Kendalikan temuan mutu atau potensi kontaminasi dan tentukan tindak lanjut sesuai SOP."
+              ]
+            },
+            {
+              "id": 31,
+              "title": "Kemampuan Kontrol Operasional / Area *",
+              "targets": {
+                "OJT": 1,
+                "C": 1,
+                "B": 2,
+                "A": 2
+              },
+              "evidence": [
+                "Jelaskan area kontrol dan cara mencatat temuan.",
+                "Jalankan pengecekan satu area memakai checklist yang berlaku.",
+                "Periksa area, catat temuan, tetapkan PIC, dan verifikasi tindak lanjut.",
+                "Ajarkan pemeriksaan area dan verifikasi perbaikan temuan. Minta rekan mempraktikkan kembali.",
+                "Prioritaskan beberapa temuan lintas area dan verifikasi tindakan koreksinya."
+              ]
+            },
+            {
+              "id": 32,
+              "title": "Kemampuan Membimbing & Training Bawahan *",
+              "targets": {
+                "OJT": 1,
+                "C": 1,
+                "B": 1,
+                "A": 2
+              },
+              "evidence": [
+                "Jelaskan tujuan pelatihan dan standar kerja yang akan diajarkan.",
+                "Demonstrasikan satu tugas dan beri kesempatan crew mencoba.",
+                "Latih crew pada satu tugas dan cek ulang hasil praktiknya.",
+                "Ajarkan demonstrasi, koreksi, dan evaluasi praktik crew. Minta rekan mempraktikkan kembali.",
+                "Analisis gap kompetensi tim dan sesuaikan metode pelatihan berdasarkan hasil praktik."
+              ]
+            }
+          ]
+        }
+      ],
+      "stationTargets": {
+        "OJT": 1,
+        "C": 2,
+        "B": 3,
+        "A": 4
+      },
+      "stationRule": "Crew C wajib menguasai Kitchen Manis dan Kitchen Asin. Untuk Crew A, cek berkas Cash Holder."
+    },
+    "Captain": {
+      "sections": [
+        {
+          "title": "Penerimaan pesanan dan pelayanan",
+          "items": [
+            {
+              "id": 1,
+              "title": "Kemampuan Menerima Orderan",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan persiapan area kasir sebelum menerima order.",
+                "Sambut pelanggan sesuai standar dan siapkan alat kerja.",
+                "Dengarkan kebutuhan, klarifikasi pilihan, dan konfirmasi ulang order.",
+                "Ajarkan persiapan, sambutan, dan konfirmasi order. Minta rekan mempraktikkan kembali.",
+                "Tangani perubahan order saat antrean ramai sesuai SOP dan batas kewenangan."
+              ]
+            },
+            {
+              "id": 2,
+              "title": "Kemampuan Upselling",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan varian produk, ukuran, dan pilihan tambahan.",
+                "Jelaskan deskripsi produk dan bedanya dengan pilihan lain kepada pelanggan.",
+                "Tawarkan upgrade yang sesuai dengan kebutuhan pelanggan.",
+                "Ajarkan cara menjelaskan produk dan menawarkan upgrade. Minta rekan mempraktikkan kembali.",
+                "Berikan alternatif upgrade yang relevan saat pilihan pelanggan habis atau melebihi anggaran."
+              ]
+            },
+            {
+              "id": 3,
+              "title": "Kemampuan Penginputan POS Kasir",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan struktur menu dan fungsi dasar di ESB POS.",
+                "Masukkan item, varian, jumlah, dan informasi transaksi dengan tepat.",
+                "Cek ulang kesesuaian input dan validasi data pelanggan saat dibutuhkan.",
+                "Ajarkan input transaksi dan verifikasi order di ESB POS. Minta rekan mempraktikkan kembali.",
+                "Tangani varian salah input dan tempuh koreksi atau eskalasi sesuai SOP."
+              ]
+            },
+            {
+              "id": 4,
+              "title": "Kemampuan Menerima Pembayaran",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan prosedur metode bayar yang berlaku di outlet.",
+                "Peragakan verifikasi pembayaran tunai atau nontunai dengan aman.",
+                "Hitung nominal uang dan kembalian dengan tepat. Verifikasi transaksi nontunai.",
+                "Ajarkan verifikasi pembayaran dan penghitungan kembalian. Minta rekan mempraktikkan kembali.",
+                "Tangani pembayaran dengan status belum terkonfirmasi sesuai prosedur outlet."
+              ]
+            },
+            {
+              "id": 5,
+              "title": "Kemampuan Menyerahkan Pesanan",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan urutan penyerahan pesanan kepada pelanggan.",
+                "Cocokkan nama atau nomor order dengan pesanan yang akan diserahkan.",
+                "Kemas pesanan dengan rapi dan aman sebelum diserahkan.",
+                "Ajarkan pencocokan order, pengemasan, dan serah terima. Minta rekan mempraktikkan kembali.",
+                "Tangani label atau isi pesanan yang berbeda sebelum pesanan diserahkan."
+              ]
+            },
+            {
+              "id": 6,
+              "title": "Kedisiplinan & Kepatuhan SOP *",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Sebutkan aturan disiplin dan SOP yang berlaku di stasiunnya.",
+                "Peragakan persiapan area dan pelaksanaan SOP dasar sesuai jadwal.",
+                "Jalankan aturan disiplin dan SOP secara konsisten saat shift.",
+                "Ajarkan penerapan disiplin dan SOP pada stasiun. Minta rekan mempraktikkan kembali.",
+                "Identifikasi pelanggaran berulang dan tentukan koreksi serta eskalasi."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Persiapan produk dan area",
+          "items": [
+            {
+              "id": 7,
+              "title": "Kemampuan Membuat Adonan Manis",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Kenali bahan, mutu bahan, dan gramasi standar adonan manis.",
+                "Timbang dan campur bahan sesuai gramasi, termasuk saat jumlah adonan berubah.",
+                "Aduk dengan teknik yang tepat dan cek konsistensi hasil sesuai SOP.",
+                "Ajarkan penimbangan, pengadukan, dan cek adonan manis. Minta rekan mempraktikkan kembali.",
+                "Diagnosis adonan manis menggumpal atau terlalu encer, lalu tentukan penanganan sesuai SOP."
+              ]
+            },
+            {
+              "id": 8,
+              "title": "Kemampuan Membuat Adonan Asin",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Kenali bahan, mutu bahan, dan gramasi standar adonan asin.",
+                "Timbang dan campur bahan sesuai gramasi, termasuk saat jumlah adonan berubah.",
+                "Aduk dengan teknik yang tepat dan cek konsistensi hasil sesuai SOP.",
+                "Ajarkan penimbangan, pengadukan, dan cek adonan asin. Minta rekan mempraktikkan kembali.",
+                "Diagnosis tekstur adonan asin yang tidak sesuai, lalu tentukan penanganan sesuai SOP."
+              ]
+            },
+            {
+              "id": 9,
+              "title": "Kemampuan Mempersiapkan Daun Bawang",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih daun bawang berkualitas dan jelaskan alasannya.",
+                "Bersihkan daun bawang mengikuti prosedur pencucian bahan.",
+                "Potong daun bawang dengan ukuran yang konsisten sesuai standar.",
+                "Ajarkan seleksi, pencucian, dan pemotongan daun bawang. Minta rekan mempraktikkan kembali.",
+                "Tangani bahan yang layu atau hasil potongan yang menyimpang sesuai SOP."
+              ]
+            },
+            {
+              "id": 10,
+              "title": "Kemampuan Mempersiapkan Pandan",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih pandan berkualitas dan jelaskan alasannya.",
+                "Bersihkan pandan mengikuti prosedur pencucian bahan.",
+                "Olah pandan sesuai prosedur dan cek hasilnya sebelum dipakai.",
+                "Ajarkan seleksi, pencucian, dan pengolahan pandan. Minta rekan mempraktikkan kembali.",
+                "Tangani hasil olahan pandan yang menyimpang dari standar sesuai SOP."
+              ]
+            },
+            {
+              "id": 11,
+              "title": "Kemampuan Produksi Kuah",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Sebutkan gramasi kuah dan cara mengukur bahan.",
+                "Pilih bahan baku kuah yang layak sesuai standar outlet.",
+                "Masak kuah sesuai SOP dan cek mutu sebelum dikemas.",
+                "Ajarkan penakaran bahan, pemilihan bahan, dan produksi kuah. Minta rekan mempraktikkan kembali.",
+                "Diagnosis penyimpangan rasa atau konsistensi kuah dan tentukan tindakan sesuai SOP."
+              ]
+            },
+            {
+              "id": 12,
+              "title": "Kemampuan Menyiapkan Acar",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Kenali bahan acar berkualitas sebelum diproses.",
+                "Bersihkan dan potong bahan acar dengan ukuran yang sesuai.",
+                "Kemas acar dengan benar dan periksa kerapian serta kebersihan.",
+                "Ajarkan seleksi, pencucian, pemotongan, dan pengemasan acar. Minta rekan mempraktikkan kembali.",
+                "Tangani bahan atau hasil acar yang menyimpang dari standar sesuai SOP."
+              ]
+            },
+            {
+              "id": 13,
+              "title": "Kemampuan Packaging Kuah",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih kemasan kuah sesuai standar produk.",
+                "Ukur porsi kuah dengan tepat sebelum dikemas.",
+                "Kemas kuah dengan rapi dan cek penutup atau kebocoran.",
+                "Ajarkan pemilihan kemasan, takaran, dan cek kebocoran kuah. Minta rekan mempraktikkan kembali.",
+                "Telusuri penyebab kebocoran berulang dan tentukan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 14,
+              "title": "Kemampuan Prepare Area Depan",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan susunan alat dan bahan di area depan.",
+                "Tata peralatan dan bahan baku sesuai susunan stasiun.",
+                "Siapkan peralatan, mesin, dan topping hingga siap digunakan.",
+                "Ajarkan penataan dan pemeriksaan kesiapan area depan. Minta rekan mempraktikkan kembali.",
+                "Tentukan prioritas persiapan saat peralatan atau bahan belum siap menjelang buka."
+              ]
+            },
+            {
+              "id": 15,
+              "title": "Kemampuan Memotong Keju",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Pilih keju berkualitas sebelum dipotong.",
+                "Pilih dan gunakan alat pemotong keju yang tepat.",
+                "Potong keju sesuai ukuran dan teknik kerja yang ditetapkan.",
+                "Ajarkan pemilihan alat dan teknik pemotongan keju. Minta rekan mempraktikkan kembali.",
+                "Telusuri penyebab hasil potong tidak konsisten dan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 16,
+              "title": "Kemampuan Melipat Box",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Pilih ukuran dan kondisi box sesuai produk.",
+                "Lipat box dengan presisi sampai bentuknya rapi dan kokoh.",
+                "Lipat beberapa box dengan cepat sambil menjaga presisi.",
+                "Ajarkan pemilihan box dan teknik lipat yang presisi. Minta rekan mempraktikkan kembali.",
+                "Tangani lipatan yang mudah lepas atau hambatan persiapan box saat volume naik."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Produksi martabak",
+          "items": [
+            {
+              "id": 17,
+              "title": "Kemampuan Memasak Martabak Manis",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan tekstur adonan yang baik, standar api dan takaran per ukuran.",
+                "Tuang adonan sesuai porsi dan ratakan di seluruh permukaan loyang.",
+                "Nilai kematangan dan angkat martabak dari loyang tanpa merusaknya.",
+                "Ajarkan takaran, pengaturan api, cek kematangan, dan pengangkatan martabak manis. Minta rekan mempraktikkan kembali.",
+                "Identifikasi penyebab kematangan tidak merata dan tentukan koreksi proses sesuai SOP."
+              ]
+            },
+            {
+              "id": 18,
+              "title": "Kemampuan Membentuk Kulit Martabak Asin",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan ciri dan penyiapan bulatan adonan asin.",
+                "Peragakan pengulenan atau pengipasan kulit sesuai teknik.",
+                "Bentuk kulit dengan gerakan yang lancar dan hasil merata.",
+                "Ajarkan penyiapan bulatan dan teknik membentuk kulit asin. Minta rekan mempraktikkan kembali.",
+                "Diagnosis kulit mudah sobek atau tidak merata dan tentukan koreksi sesuai SOP."
+              ]
+            },
+            {
+              "id": 19,
+              "title": "Kemampuan Memasak Martabak Asin",
+              "targets": {
+                "OJT": 5,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan urutan dan standar proses memasak martabak asin.",
+                "Lipat martabak asin dengan teknik dan bentuk yang sesuai.",
+                "Masak martabak asin dan cek hasil kematangannya sebelum diserahkan.",
+                "Ajarkan teknik melipat, memasak, dan cek kematangan martabak asin. Minta rekan mempraktikkan kembali.",
+                "Tentukan koreksi saat lipatan terbuka atau hasil matang tidak merata sesuai SOP."
+              ]
+            },
+            {
+              "id": 20,
+              "title": "Kemampuan Penopingan Martabak Manis",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Kenali jenis topping dan standar masing-masing menu.",
+                "Takar dan tata topping sesuai pesanan serta standar produk.",
+                "Selesaikan penopingan dengan cek ketepatan varian dan kerapian hasil.",
+                "Ajarkan penakaran, penataan, dan cek topping sesuai pesanan. Minta rekan mempraktikkan kembali.",
+                "Koreksi ketidaksesuaian topping tanpa mengabaikan standar produk atau pesanan."
+              ]
+            },
+            {
+              "id": 21,
+              "title": "Kemampuan Memotong Martabak Manis",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan pola dan jumlah potongan menurut ukuran martabak.",
+                "Potong dengan presisi mengikuti pola dan ukuran standar.",
+                "Potong beberapa pesanan dengan cepat sambil menjaga ketepatan.",
+                "Ajarkan pola dan teknik pemotongan martabak manis. Minta rekan mempraktikkan kembali.",
+                "Tentukan perbaikan saat hasil potong tidak konsisten dan cegah pengulangan."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Persediaan",
+          "items": [
+            {
+              "id": 22,
+              "title": "Kemampuan Menghitung Pemakaian Bahan Baku",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan cara menghitung pemakaian bahan baku.",
+                "Hitung pemakaian bahan dari data aktual dengan tepat.",
+                "Isi formulir pemakaian dan cocokkan angka dengan data pendukung.",
+                "Ajarkan penghitungan pemakaian dan pengisian formulir. Minta rekan mempraktikkan kembali.",
+                "Telusuri selisih pemakaian bahan dan tentukan tindak lanjut sesuai prosedur."
+              ]
+            },
+            {
+              "id": 23,
+              "title": "Kemampuan Order Bahan Baku",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan prosedur dan jadwal order bahan baku.",
+                "Hitung kebutuhan bahan menggunakan stok aktual dan kebutuhan outlet.",
+                "Isi formulir order secara akurat dan cek ulang sebelum diajukan.",
+                "Ajarkan penghitungan kebutuhan dan pengisian formulir order. Minta rekan mempraktikkan kembali.",
+                "Tentukan penyesuaian order saat kebutuhan dan stok aktual berbeda."
+              ]
+            },
+            {
+              "id": 24,
+              "title": "Kemampuan Input Barang Masuk",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan dokumen penerimaan dan proses input barang masuk.",
+                "Input jenis, jumlah, dan satuan barang sesuai dokumen penerimaan.",
+                "Selesaikan input tepat waktu dan cek data terhadap barang diterima.",
+                "Ajarkan verifikasi penerimaan dan input barang masuk. Minta rekan mempraktikkan kembali.",
+                "Tangani selisih jumlah atau satuan antara fisik dan dokumen penerimaan."
+              ]
+            },
+            {
+              "id": 25,
+              "title": "Kemampuan Stock Opname",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan tujuan dan alur pelaksanaan stock opname.",
+                "Hitung stok fisik sesuai satuan yang digunakan outlet.",
+                "Isi form stock opname dan cocokkan hasil dengan catatan sistem.",
+                "Ajarkan penghitungan fisik dan pencatatan stock opname. Minta rekan mempraktikkan kembali.",
+                "Telusuri selisih stok dan dokumentasikan koreksi atau eskalasinya."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Operasional dan kepatuhan",
+          "items": [
+            {
+              "id": 26,
+              "title": "Kontrol Operasional Shift *",
+              "targets": {
+                "OJT": 4,
+                "C": 5,
+                "B": 5,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan tugas kontrol shift dan titik pemeriksaan yang digunakan.",
+                "Peragakan pengecekan kesiapan tim dan stasiun pada satu shift.",
+                "Pantau shift, catat penyimpangan, dan tindak lanjuti sesuai kewenangan.",
+                "Ajarkan kontrol kesiapan outlet dan serah terima shift. Minta rekan mempraktikkan kembali.",
+                "Atur ulang pembagian kerja saat personel kurang atau antrean menumpuk."
+              ]
+            },
+            {
+              "id": 27,
+              "title": "Membimbing & Mengarahkan Crew *",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan tugas tim dan alur penyampaian arahan.",
+                "Beri arahan kerja yang jelas pada satu tugas crew.",
+                "Cek pemahaman crew dan beri koreksi yang spesifik saat praktik.",
+                "Ajarkan pemberian arahan, koreksi, dan cek pemahaman crew. Minta rekan mempraktikkan kembali.",
+                "Tangani masalah kinerja crew yang berulang dengan arahan dan tindak lanjut terukur."
+              ]
+            },
+            {
+              "id": 28,
+              "title": "Kepatuhan & Pelaksanaan SOP Kerja *",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Sebutkan SOP kerja yang berlaku di stasiunnya.",
+                "Peragakan langkah kritis SOP saat menjalankan tugas.",
+                "Terapkan SOP dan tunjukkan cara memeriksa kepatuhan saat shift.",
+                "Ajarkan pelaksanaan dan pengecekan kepatuhan SOP. Minta rekan mempraktikkan kembali.",
+                "Tentukan tindakan koreksi dan eskalasi saat terjadi penyimpangan SOP."
+              ]
+            },
+            {
+              "id": 29,
+              "title": "Disiplin, Sikap Kerja & Tanggung Jawab *",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Jelaskan aturan ketepatan waktu, tanggung jawab, dan serah terima.",
+                "Tuntaskan tugas dan serah terima pekerjaan sesuai pembagian kerja.",
+                "Tunjukkan disiplin dan tanggung jawab secara konsisten pada bukti shift.",
+                "Ajarkan cara menjaga disiplin dan serah terima tanggung jawab. Minta rekan mempraktikkan kembali.",
+                "Tangani pola keterlambatan atau tugas tidak tuntas sesuai kewenangan."
+              ]
+            },
+            {
+              "id": 30,
+              "title": "Kualitas Kerja, Hygiene & Food Safety *",
+              "targets": {
+                "OJT": 4,
+                "C": 4,
+                "B": 4,
+                "A": 5
+              },
+              "evidence": [
+                "Kenali standar mutu, kebersihan, dan risiko kontaminasi di stasiun.",
+                "Peragakan higiene personal dan pemeriksaan mutu produk sesuai SOP.",
+                "Jaga kebersihan area, mutu hasil, dan pencegahan kontaminasi secara konsisten.",
+                "Ajarkan pemeriksaan mutu, higiene, dan pencegahan kontaminasi. Minta rekan mempraktikkan kembali.",
+                "Kendalikan temuan mutu atau potensi kontaminasi dan tentukan tindak lanjut sesuai SOP."
+              ]
+            },
+            {
+              "id": 31,
+              "title": "Kemampuan Kontrol Operasional / Area *",
+              "targets": {
+                "OJT": 3,
+                "C": 4,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan area kontrol dan cara mencatat temuan.",
+                "Jalankan pengecekan satu area memakai checklist yang berlaku.",
+                "Periksa area, catat temuan, tetapkan PIC, dan verifikasi tindak lanjut.",
+                "Ajarkan pemeriksaan area dan verifikasi perbaikan temuan. Minta rekan mempraktikkan kembali.",
+                "Prioritaskan beberapa temuan lintas area dan verifikasi tindakan koreksinya."
+              ]
+            },
+            {
+              "id": 32,
+              "title": "Kemampuan Membimbing & Training Bawahan *",
+              "targets": {
+                "OJT": 3,
+                "C": 3,
+                "B": 4,
+                "A": 4
+              },
+              "evidence": [
+                "Jelaskan tujuan pelatihan dan standar kerja yang akan diajarkan.",
+                "Demonstrasikan satu tugas dan beri kesempatan crew mencoba.",
+                "Latih crew pada satu tugas dan cek ulang hasil praktiknya.",
+                "Ajarkan demonstrasi, koreksi, dan evaluasi praktik crew. Minta rekan mempraktikkan kembali.",
+                "Analisis gap kompetensi tim dan sesuaikan metode pelatihan berdasarkan hasil praktik."
+              ]
+            }
+          ]
+        }
+      ],
+      "stationTargets": {
+        "OJT": 5,
+        "C": 6,
+        "B": 6,
+        "A": 6
+      },
+      "stationRule": "Untuk Captain, cek Checklist Cash Holder dan surat pernyataan Cash Holder saat verifikasi."
+    }
+  },
+  "stations": [
+    "Cashier",
+    "Checker",
+    "Kitchen Asin",
+    "Kitchen Manis",
+    "Preparation",
+    "Gudang"
+  ],
+  "activities": [
+    "Greeting / standar salam",
+    "Menanyakan nama pelanggan",
+    "Menyapa pelanggan dengan sebutan Juragan, Pak, atau Bu",
+    "Mengonfirmasi ulang pesanan",
+    "Melaksanakan upselling produk",
+    "Melaksanakan cross-selling",
+    "Memasukkan pesanan ke ESB POS sesuai order",
+    "Menyebutkan nominal transaksi",
+    "Memverifikasi pembayaran",
+    "Menyebutkan nominal uang yang diterima",
+    "Menyebutkan nominal uang kembalian",
+    "Menyerahkan pesanan sesuai order",
+    "Mengucapkan terima kasih dan mempersilakan duduk",
+    "Tersenyum saat melayani",
+    "Menggunakan bahasa Indonesia dengan baik",
+    "Menjaga kesiapan area kasir sesuai 5R"
+  ],
+  "serviceObservations": 8,
+  "upsellingObservations": 10
+}
+</script>
+<script>
+"use strict";
+
+const rubric = JSON.parse(document.querySelector("#rubric").textContent);
+const roles = ["Crew", "Captain", "Cashier"];
+const levels = ["Tahu dasar", "Bisa praktik", "Konsisten sesuai SOP", "Bisa mengajar", "Memecahkan masalah"];
+const grades = ["OJT", "C", "B", "A"];
+const key = "mardjoe-audit-v1";
+const $ = (selector) => document.querySelector(selector);
+const esc = (value = "") => String(value).replace(/[&<>"']/g, (char) => (
+  {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[char]
+));
+const ratio = (numerator, denominator) => denominator ? numerator / denominator : null;
+const pct = (fraction) => fraction === null ? "n.a." : new Intl.NumberFormat("id-ID", {
+  style:"percent", maximumFractionDigits:2,
+}).format(fraction);
+const mean = (values) => (values.reduce((sum, value) => sum + value, 0) / values.length)
+  .toLocaleString("id-ID", {minimumFractionDigits:2, maximumFractionDigits:2});
+const today = () => new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Jakarta"}).format(new Date());
+
+let state = {role:"Crew", drafts:{}, history:[]};
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && roles.includes(saved.role) && saved.drafts && Array.isArray(saved.history)) state = saved;
+} catch {
+  $("#status").textContent = "Penyimpanan browser tidak bisa dibaca";
+}
+
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    $("#status").textContent = "Draf tersimpan di perangkat ini";
+    $("#status").classList.remove("warn");
+    return true;
+  } catch {
+    $("#status").textContent = "Penyimpanan gagal. Ekspor CSV sebelum menutup halaman.";
+    $("#status").classList.add("warn");
+    return false;
+  }
+}
+
+function makeAudit(role) {
+  const id = window.crypto?.randomUUID?.() ?? String(Date.now()) + "-" + Math.random().toString(36).slice(2);
+  return {id, role, fields:{date:today(), grade:role === "Cashier" ? "" : "OJT"}, values:{}};
+}
+
+function draft() {
+  return state.drafts[state.role] ??= makeAudit(state.role);
+}
+
+function input(label, path, value = "", type = "text", required = false) {
+  return '<label>' + esc(label) + '<input type="' + type + '" data-path="' + path +
+    '" value="' + esc(value) + '"' + (required ? " required" : "") + '></label>';
+}
+
+function area(label, path, value = "") {
+  return '<label>' + esc(label) + '<textarea data-path="' + path + '" rows="2">' + esc(value) + '</textarea></label>';
+}
+
+function select(label, path, value, choices) {
+  const options = choices.map(([code, text]) =>
+    '<option value="' + esc(code) + '"' + (code === value ? " selected" : "") + '>' + esc(text) + '</option>'
+  ).join("");
+  return '<label>' + esc(label) + '<select data-path="' + path + '">' + options + '</select></label>';
+}
+
+function choices(label, path, selected, options) {
+  return '<fieldset><legend>' + esc(label) + '</legend><div class="options">' +
+    options.map(([value, title]) => '<button type="button" data-pick="' + path + '" data-value="' +
+      esc(value) + '" aria-pressed="' + (selected === value) + '">' + esc(title) + '</button>').join("") +
+    '</div></fieldset>';
+}
+
+function scoreService(values) {
+  const yes = values.filter(value => value === "V").length;
+  return ratio(yes, yes + values.filter(value => value === "X").length);
+}
+
+function cashierSummary(values) {
+  const observations = Object.entries(values).filter(([name]) => /^up_\d+_outcome$/.test(name));
+  const purchased = observations.filter(([, outcome]) => outcome === "bought").length;
+  const declined = observations.filter(([, outcome]) => outcome === "declined").length;
+  const service = Object.entries(values).filter(([name]) => name.startsWith("service_")).map(([, value]) => value);
+  return {purchased, declined, upsell:ratio(purchased, purchased + declined),
+    service:scoreService(service), observations:observations.length, serviceCount:service.length};
+}
+
+function operationsSummary(audit) {
+  const {fields:{grade}, values, role} = audit;
+  const model = rubric.rubrics[role];
+  const items = model.sections.flatMap(section => section.items);
+  const scored = items.filter(item => values["score_" + item.id]);
+  const below = scored.filter(item => Number(values["score_" + item.id]) < item.targets[grade]).length;
+  const stationCount = rubric.stations.filter((_, index) => values["station_" + index] === "V").length;
+  const stationTarget = model.stationTargets[grade];
+  const crewKitchen = role !== "Crew" || grade !== "C" ||
+    (values.station_2 === "V" && values.station_3 === "V");
+  const complete = scored.length === items.length;
+  return {scored:scored.length, total:items.length, below, stationCount, stationTarget, crewKitchen,
+    score:complete ? mean(scored.map(item => Number(values["score_" + item.id]))) : "Belum lengkap",
+    target:mean(items.map(item => item.targets[grade]))};
+}
+
+function operationsForm({role, fields, values}) {
+  const grade = fields.grade;
+  const model = rubric.rubrics[role];
+  const sections = model.sections.map((section, index) => {
+    const rows = section.items.map(item => {
+      const target = item.targets[grade];
+      const score = values["score_" + item.id];
+      return '<article class="row"><div class="row-header"><h3>' + esc(item.title) +
+        '</h3><span class="badge">Target ' + target + '</span></div><p class="hint">' +
+        esc(item.evidence[target - 1]) + '</p>' +
+        choices("Level bukti", "score_" + item.id, score,
+          levels.map((_, level) => [String(level + 1), String(level + 1)])) +
+        '<p data-result="' + item.id + '" data-target="' + target + '"></p>' +
+        area("Catatan hasil", "note_" + item.id, values["note_" + item.id]) + '</article>';
+    }).join("");
+    return '<details class="card" data-panel="group-' + index + '"' + (index === 0 ? " open" : "") +
+      '><summary>' + esc(section.title) + '</summary>' + rows + '</details>';
+  }).join("");
+  const stations = rubric.stations.map((name, index) =>
+    '<div class="row">' + choices(name, "station_" + index, values["station_" + index], [["V","Menguasai"],["X","Belum"]]) +
+    area("Bukti / catatan station", "stationNote_" + index, values["stationNote_" + index]) + '</div>'
+  ).join("");
+  const cashHolder = role === "Captain" || grade === "A" ?
+    select("Berkas Cash Holder", "cashHolder", values.cashHolder, [
+      ["","Belum dicek"],["Lengkap","Lengkap"],["Belum lengkap","Belum lengkap"],
+    ]) : "";
+  const compliance = grade === "A" ? '<section class="card"><h2>Audit compliance kenaikan grade</h2>' +
+    '<div class="grid two">' + select("Hasil compliance", "compliance", values.compliance, [
+      ["","Belum Diverifikasi"],["Lulus","Lulus"],["Tidak Lulus","Tidak Lulus"],
+    ]) + input("Referensi laporan compliance", "reference", values.reference) + '</div></section>' : "";
+  return '<section class="card"><h2>Kompetensi</h2><p>Isi level tertinggi yang terbukti. Ketuk kembali pilihan untuk mengosongkan.</p>' +
+    '<details data-panel="scale"><summary>Panduan level 1–5</summary><ol>' +
+    levels.map(level => '<li>' + level + '</li>').join("") +
+    '</ol><p>Setiap level mencakup kemampuan level sebelumnya.</p></details></section>' +
+    sections + '<details class="card" data-panel="stations"><summary>Station yang dikuasai</summary><p>' +
+    esc(model.stationRule) + '</p>' + stations + cashHolder + '</details>' + compliance +
+    '<section class="card"><h2>Tindak lanjut</h2>' + area("Catatan audit", "notes", values.notes) + '</section>';
+}
+
+function cashierForm({fields, values}) {
+  const upsell = Array.from({length:rubric.upsellingObservations}, (_, n) => {
+    const prefix = "up_" + (n + 1) + "_";
+    return '<details class="row" data-panel="' + prefix + '"><summary>Kedatangan ' + (n + 1) +
+      ' <span class="badge" data-upsell="' + prefix + '"></span></summary><div class="grid two">' +
+      input("Waktu kedatangan", prefix + "time", values[prefix + "time"], "time") +
+      select("Hasil penawaran", prefix + "outcome", values[prefix + "outcome"], [
+        ["","Belum diamati"],["none","Tidak menawarkan · 0"],["declined","Ditawari, ditolak · 0,5"],
+        ["bought","Ditawari, dibeli · 1"],
+      ]) + input("Produk yang ditawarkan", prefix + "offered", values[prefix + "offered"]) +
+      input("Produk yang dibeli", prefix + "bought", values[prefix + "bought"]) + '</div></details>';
+  }).join("");
+  const buttons = [["V","V"],["X","X"],["N/A","N/A"]];
+  const service = Array.from({length:rubric.serviceObservations}, (_, n) => {
+    const observation = n + 1;
+    return '<details class="row" data-panel="service-' + observation + '"><summary>Observasi ' + observation +
+      ' <span class="badge" data-observation="' + observation + '"></span></summary>' +
+      rubric.activities.map((activity, index) => {
+        const path = "service_" + observation + "_" + index;
+        return choices(activity, path, values[path], buttons);
+      }).join("") + '</details>';
+  }).join("");
+  const verification = fields.grade === "A" ? '<section class="card"><h2>Dokumen verifikasi Grade A</h2>' +
+    '<p>Lampirkan hasil uji kompetensi dan audit compliance saat pengajuan Grade A.</p><div class="grid two">' +
+    input("Referensi uji kompetensi", "competencyRef", values.competencyRef) +
+    input("Referensi audit compliance", "complianceRef", values.complianceRef) + '</div></section>' : "";
+  return '<section class="card"><h2>Upselling</h2><p>Catat hasil hingga 10 kedatangan. Penawaran diterima dihitung dari transaksi yang mendapat penawaran.</p>' +
+    upsell + input("Nama Kapten", "captain", values.captain) + '</section>' +
+    '<section class="card"><h2>Standar pelayanan</h2><p>V = sesuai, X = tidak sesuai, N/A = tidak berlaku. Isi hanya aktivitas yang sempat diamati.</p>' +
+    service + '<details data-panel="activities"><summary>Kepatuhan per aktivitas</summary><dl class="metrics">' +
+    rubric.activities.map((activity, index) => '<div><dt>' + esc(activity) + '</dt><dd data-activity="' +
+      index + '"></dd></div>').join("") + '</dl></details>' +
+    area("Catatan penilai", "notes", values.notes) + '</section>' + verification;
+}
+
+function renderSummary() {
+  const audit = draft();
+  let metrics;
+  let note = "";
+  if (audit.role === "Cashier") {
+    const result = cashierSummary(audit.values);
+    metrics = [["Penawaran diterima", pct(result.upsell)],["Kepatuhan pelayanan", pct(result.service)]];
+    document.querySelectorAll("[data-upsell]").forEach(element => {
+      const value = audit.values[element.dataset.upsell + "outcome"];
+      element.textContent = ({none:"0 poin", declined:"0,5 poin", bought:"1 poin"})[value] ?? "Belum diisi";
+    });
+    document.querySelectorAll("[data-observation]").forEach(element => {
+      const count = rubric.activities.filter((_, index) =>
+        audit.values["service_" + element.dataset.observation + "_" + index]).length;
+      element.textContent = count + " / " + rubric.activities.length;
+    });
+    document.querySelectorAll("[data-activity]").forEach(element => {
+      const values = Array.from({length:rubric.serviceObservations}, (_, index) =>
+        audit.values["service_" + (index + 1) + "_" + element.dataset.activity]);
+      element.textContent = pct(scoreService(values));
+    });
+  } else {
+    const result = operationsSummary(audit);
+    metrics = [["Kompetensi dinilai", result.scored + " / " + result.total],
+      ["Di bawah target", result.below], ["Skor / target", result.score + " / " + result.target],
+      ["Station / target", result.stationCount + " / " + result.stationTarget]];
+    if (!result.crewKitchen) note = "Crew C wajib menguasai Kitchen Manis dan Kitchen Asin.";
+    if (audit.fields.grade === "A" && (audit.values.compliance !== "Lulus" || !audit.values.reference?.trim())) {
+      note = "Verifikasi Grade A memerlukan compliance lulus dan referensi laporan.";
+    }
+    document.querySelectorAll("[data-result]").forEach(element => {
+      const score = audit.values["score_" + element.dataset.result];
+      element.textContent = score ? (Number(score) >= Number(element.dataset.target) ?
+        "V · Mencapai target" : "X · Di bawah target") : "Belum diuji";
+    });
+  }
+  $("#metrics").innerHTML = metrics.map(([name, value]) => '<div><dt>' + esc(name) + '</dt><dd>' +
+    esc(value) + '</dd></div>').join("");
+  $("#summaryNote").textContent = note;
+  $("#summaryNote").hidden = !note;
+}
+
+function renderHistory() {
+  $("#report").innerHTML = state.history.length ? state.history.map(audit => {
+    const {fields, role, id} = audit;
+    return '<div class="row"><div class="row-header"><h3>' + esc(fields.name) + '</h3><span class="badge">' +
+      esc(role + (fields.grade ? " " + fields.grade : "")) + '</span></div><p>' +
+      esc([fields.outlet, fields.date, fields.assessor].filter(Boolean).join(" · ")) +
+      '</p><div class="actions"><button type="button" data-open="' + esc(id) + '">Buka</button>' +
+      '<button type="button" data-export="' + esc(id) + '">Ekspor CSV</button></div></div>';
+  }).join("") : '<p>Audit yang disimpan akan muncul di sini.</p>';
+}
+
+function render(preservePanels = false) {
+  const audit = draft();
+  const {role, fields} = audit;
+  const panels = preservePanels ? new Map(Array.from(document.querySelectorAll("[data-panel]"),
+    element => [element.dataset.panel, element.open])) : null;
+  $("#types").innerHTML = roles.map(item => '<button type="button" data-role="' + item +
+    '" aria-pressed="' + (role === item) + '">' + item + '</button>').join("");
+  const cashier = role === "Cashier";
+  $("#identity").innerHTML =
+    input(cashier ? "Nama Cashier" : "Nama karyawan", "fields.name", fields.name, "text", true) +
+    input("Outlet", "fields.outlet", fields.outlet, "text", true) +
+    input("Nama penilai", "fields.assessor", fields.assessor, "text", true) +
+    input("Tanggal audit", "fields.date", fields.date, "date", true) +
+    (cashier ? input("Jam observasi", "fields.time", fields.time, "time") : "") +
+    select(cashier ? "Grade verifikasi (opsional)" : "Grade yang diuji", "fields.grade", fields.grade,
+      cashier ? [["","Pilih jika diperlukan"],["C","C"],["B","B"],["A","A"]] :
+        grades.map(grade => [grade, grade]));
+  $("#content").innerHTML = cashier ? cashierForm(audit) : operationsForm(audit);
+  if (panels) document.querySelectorAll("[data-panel]").forEach(element => {
+    if (panels.has(element.dataset.panel)) element.open = panels.get(element.dataset.panel);
+  });
+  $("#feedback").textContent = "";
+  renderSummary();
+  renderHistory();
+}
+
+function exportAudit(audit) {
+  const {role, fields, values} = audit;
+  const rows = [
+    ["Audit Outlet Martabak Djoeragan"], ["Jenis audit", role],
+    ["Nama", fields.name], ["Outlet", fields.outlet], ["Penilai", fields.assessor],
+    ["Tanggal", fields.date], ["Grade", fields.grade],
+  ];
+  if (role === "Cashier") {
+    const result = cashierSummary(values);
+    rows.push(["Jam", fields.time],["Kapten", values.captain],["Penawaran diterima", pct(result.upsell)],
+      ["Kepatuhan pelayanan", pct(result.service)], [],["Kedatangan","Waktu","Upselling","Penawaran produk","Pembelian produk","Poin"]);
+    for (let number = 1; number <= rubric.upsellingObservations; number++) {
+      const prefix = "up_" + number + "_";
+      const outcome = values[prefix + "outcome"];
+      rows.push([number, values[prefix + "time"], ({none:"Tidak",declined:"Ya",bought:"Ya"})[outcome],
+        values[prefix + "offered"], values[prefix + "bought"], ({none:0,declined:"0,5",bought:1})[outcome]]);
+    }
+    const observations = Array.from({length:rubric.serviceObservations}, (_, index) => index + 1);
+    rows.push([], ["Aktivitas", ...observations, "Kepatuhan"]);
+    rubric.activities.forEach((activity, index) => {
+      const observed = observations.map(number => values["service_" + number + "_" + index]);
+      rows.push([activity, ...observed, pct(scoreService(observed))]);
+    });
+    if (fields.grade === "A") rows.push(["Referensi uji kompetensi",values.competencyRef],
+      ["Referensi audit compliance",values.complianceRef]);
+  } else {
+    const result = operationsSummary(audit);
+    rows.push(["Skor", result.score],["Target",result.target], ["Kompetensi dinilai", result.scored + "/" + result.total],
+      ["Jumlah di bawah target",result.below], ["Station dikuasai / target",result.stationCount + "/" + result.stationTarget],
+      [],["Kelompok", "Kompetensi", "Target", "Level bukti", "Hasil", "Contoh bukti uji", "Catatan"]);
+    const model = rubric.rubrics[role];
+    model.sections.forEach(section => section.items.forEach(item => {
+      const target = item.targets[fields.grade];
+      const score = values["score_" + item.id];
+      rows.push([section.title,item.title,target,score,score ? (Number(score) >= target ? "V" : "X") : "",
+        item.evidence[target - 1],values["note_" + item.id]]);
+    }));
+    rows.push([],["Station","Hasil","Bukti / catatan"]);
+    rubric.stations.forEach((station,index) => rows.push([station,values["station_" + index],values["stationNote_" + index]]));
+    rows.push(["Ketentuan station", model.stationRule]);
+    if (role === "Crew" && fields.grade === "C") rows.push(["Kitchen Manis dan Asin", result.crewKitchen ? "Terpenuhi" : "Belum terpenuhi"]);
+    if (role === "Captain" || fields.grade === "A") rows.push(["Berkas Cash Holder", values.cashHolder]);
+    if (fields.grade === "A") rows.push(["Hasil compliance",values.compliance || "Belum Diverifikasi"],
+      ["Referensi compliance",values.reference]);
+  }
+  rows.push(["Catatan / tindak lanjut", values.notes]);
+  const csv = rows.map(row => row.map(value => {
+    let cell = String(value ?? "");
+    if (/^[\s]*[=+@-]|^[\t\r\n]/.test(cell)) cell = "'" + cell;
+    return '"' + cell.replaceAll('"','""') + '"';
+  }).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff",csv], {type:"text/csv;charset=utf-8"}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "Audit_Mardjoe_" + role + "_" + (fields.date || today()) + ".csv";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function handleField(event) {
+  const field = event.target;
+  const path = field.dataset.path;
+  if (!path) return;
+  if (path.startsWith("fields.")) draft().fields[path.slice(7)] = field.value;
+  else if (field.value) draft().values[path] = field.value;
+  else delete draft().values[path];
+  persist();
+  if (path === "fields.grade") {
+    render(true);
+    document.querySelector('[data-path="fields.grade"]').focus();
+  } else renderSummary();
+}
+
+$("#form").addEventListener("input", event => {
+  if (event.target.tagName !== "SELECT") handleField(event);
+});
+$("#form").addEventListener("change", event => {
+  if (event.target.tagName === "SELECT") handleField(event);
+});
+$("#form").addEventListener("click", event => {
+  const button = event.target.closest("[data-pick]");
+  if (!button) return;
+  const {pick, value} = button.dataset;
+  const values = draft().values;
+  if (values[pick] === value) delete values[pick];
+  else values[pick] = value;
+  button.parentElement.querySelectorAll("button").forEach(option =>
+    option.setAttribute("aria-pressed", String(option.dataset.value === values[pick])));
+  persist();
+  renderSummary();
+});
+$("#types").addEventListener("click", event => {
+  const button = event.target.closest("[data-role]");
+  if (!button) return;
+  state.role = button.dataset.role;
+  render();
+  document.querySelector('[data-role="' + state.role + '"]').focus();
+  persist();
+});
+$("#export").addEventListener("click", () => exportAudit(draft()));
+$("#form").addEventListener("submit", event => {
+  event.preventDefault();
+  const audit = draft();
+  if (["name","outlet","assessor","date"].some(name => !audit.fields[name]?.trim())) {
+    $("#feedback").textContent = "Lengkapi identitas audit.";
+    return;
+  }
+  const previous = state.history;
+  const record = JSON.parse(JSON.stringify(audit));
+  state.history = [record, ...state.history.filter(item => item.id !== audit.id)];
+  if (!persist()) {
+    state.history = previous;
+    $("#feedback").textContent = "Audit gagal disimpan. Ekspor CSV untuk menyalin isian.";
+    return;
+  }
+  renderHistory();
+  $("#feedback").textContent = "Audit masuk riwayat perangkat ini.";
+});
+function hasUnsavedAudit() {
+  const audit = draft();
+  const saved = state.history.find(item => item.id === audit.id);
+  if (saved) return JSON.stringify(saved) !== JSON.stringify(audit);
+  return Boolean(audit.fields.name || audit.fields.outlet || audit.fields.assessor ||
+    audit.fields.time || Object.keys(audit.values).length);
+}
+$("#new").addEventListener("click", () => {
+  if (hasUnsavedAudit() && !window.confirm("Mulai audit baru dan hapus draf aktif yang belum masuk riwayat?")) return;
+  state.drafts[state.role] = makeAudit(state.role);
+  render();
+  persist();
+  document.querySelector('[data-path="fields.name"]').focus();
+});
+$("#report").addEventListener("click", event => {
+  const button = event.target.closest("[data-open], [data-export]");
+  if (!button) return;
+  const record = state.history.find(audit => audit.id === (button.dataset.open ?? button.dataset.export));
+  if (!record) return;
+  if (button.dataset.export) {
+    exportAudit(record);
+    return;
+  }
+  const current = state.role;
+  state.role = record.role;
+  if (hasUnsavedAudit() && !window.confirm("Buka audit ini dan ganti draf aktif pada jenis audit yang sama?")) {
+    state.role = current;
+    return;
+  }
+  state.drafts[record.role] = JSON.parse(JSON.stringify(record));
+  render();
+  persist();
+  document.querySelector('[data-path="fields.name"]').focus();
+});
+render();
+
+</script>
+</body>
+</html>
