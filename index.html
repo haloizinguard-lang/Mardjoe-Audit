@@ -14,7 +14,7 @@ main{padding:24px 0 60px}.card{background:#fff;border:1px solid var(--line);bord
 label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid #c7b78a;border-radius:9px;background:#fff;color:var(--ink);font-size:16px;font-weight:400}textarea{resize:vertical}small{font-size:13px}legend{font-weight:700}fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:7px}.options button{padding-inline:3px}.row{border-top:1px solid var(--line);padding:15px 0}.row:last-child{padding-bottom:0}.row-header{display:flex;gap:10px;align-items:start;justify-content:space-between}.badge{flex-shrink:0;border-radius:999px;background:var(--soft);color:#5a3b08;padding:3px 8px;font-size:13px;font-weight:700}.badge.good{background:#e4f4ea;color:var(--green)}details summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}details[open]>summary{margin-bottom:7px}.hint{font-size:14px;background:var(--paper);border-radius:8px;padding:9px 11px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:16px;align-items:start}.side{position:sticky;top:14px}.metrics{display:grid;gap:12px;margin:0}.metrics div{border-bottom:1px solid var(--line);padding-bottom:8px}.metrics dt{font-size:13px;color:var(--muted)}.metrics dd{margin:0;font-size:23px;font-weight:800}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.error{color:#a32a25!important}.intro{margin-bottom:13px!important}.status.warn{color:#a32a25}#report .row{padding-top:14px}
 @media(max-width:750px){.layout{display:flex;flex-direction:column}.layout>div,.side{width:100%}.side{position:static;order:-1}.metrics{grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}.metrics dd{font-size:19px}.hero{padding:28px 0 23px}}
 @media(max-width:460px){.shell{width:calc(100% - 24px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:1fr}.row-header{flex-wrap:wrap}.card{border-radius:12px}}
-.proof{margin:10px 0 14px;padding:10px;border-radius:10px;border:1px dashed #c1ac6a;background:#fffbec}.proof-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.proof img{display:block;max-width:100%;max-height:180px;margin-top:9px;border-radius:8px;object-fit:contain}.proof .actions{justify-content:flex-start;margin-top:8px}.proof .actions button{flex:0 1 auto;min-width:90px;font-size:14px}.proof.missing{border-color:#a32a25}.guide{margin-top:8px}.options{grid-template-columns:repeat(auto-fit,minmax(34px,1fr))}
+.proof{margin:10px 0 14px;padding:10px;border-radius:10px;border:1px dashed #c1ac6a;background:#fffbec}.proof-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.proof img{display:block;max-width:100%;max-height:180px;margin-top:9px;border-radius:8px;object-fit:contain}.proof .actions{justify-content:flex-start;margin-top:8px}.proof .actions button{flex:0 1 auto;min-width:90px;font-size:14px}.guide{margin-top:8px}.options{grid-template-columns:repeat(auto-fit,minmax(34px,1fr))}
 </style>
 </head>
 <body>
@@ -32,7 +32,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}input,sele
 <section class="card"><h2>Riwayat di perangkat ini</h2><div id="report"></div></section>
 </main>
 <script id="database-schema" type="application/json">{
-  "Rekap Audit": ["ID Audit","Tanggal","NIP","Nama Karyawan","Outlet","Penilai","Posisi","Grade","Poin Kompetensi Dinilai","Total Kompetensi","Skor Rata-rata","Target Rata-rata","Kompetensi di Bawah Target","Kompetensi Skor 0","Station Dikuasai","Target Station","Penawaran Diterima","Kepatuhan Pelayanan","Status Compliance","Referensi Compliance","Referensi Uji Kompetensi","Berkas Cash Holder","Catatan Audit","Poin Wajib Foto","Foto Terlampir","Laporan Foto","Waktu Sinkron"],
+  "Rekap Audit": ["ID Audit","Tanggal","NIP","Nama Karyawan","Outlet","Penilai","Posisi","Grade","Poin Kompetensi Dinilai","Total Kompetensi","Skor Rata-rata","Target Rata-rata","Kompetensi di Bawah Target","Kompetensi Skor 0","Station Dikuasai","Target Station","Penawaran Diterima","Kepatuhan Pelayanan","Status Compliance","Referensi Compliance","Referensi Uji Kompetensi","Berkas Cash Holder","Catatan Audit","Poin untuk Bukti Foto","Foto Terlampir","Laporan Foto","Waktu Sinkron"],
   "Detail Audit": ["ID Audit","Kode Poin","Tanggal","NIP","Nama Karyawan","Outlet","Penilai","Posisi","Grade","Kelompok","Poin Audit","Observasi","Jam","Skor","Target","Hasil","Produk Ditawarkan","Produk Dibeli","Catatan Poin","Foto Terlampir"]
 }
 </script>
@@ -1309,7 +1309,7 @@ function choices(label, path, selected, options) {
 
 function proof(path) {
   return '<div class="proof" data-proof="' + path + '" tabindex="-1">' +
-    '<div class="proof-header"><strong>Bukti foto</strong><span class="badge" data-photo-status></span></div>' +
+    '<div class="proof-header"><strong>Bukti foto (opsional)</strong><span class="badge" data-photo-status></span></div>' +
     '<div class="actions"><button type="button" data-camera>Kamera</button>' +
     '<button type="button" data-gallery>Galeri</button><button type="button" data-remove hidden>Hapus foto</button></div>' +
     '<input type="file" accept="image/*" capture="environment" data-photo-input="camera" hidden>' +
@@ -1380,7 +1380,7 @@ function operationsForm({role, fields, values}) {
     '<div class="grid two">' + select("Hasil compliance", "compliance", values.compliance, [
       ["","Belum Diverifikasi"],["Lulus","Lulus"],["Tidak Lulus","Tidak Lulus"],
     ]) + input("Referensi laporan compliance", "reference", values.reference) + '</div></section>' : "";
-  return '<section class="card"><h2>Kompetensi</h2><p>Pilih 0 jika sudah diuji dan belum bisa. Biarkan kosong jika belum diuji. Lampirkan foto proses atau hasil uji.</p>' +
+  return '<section class="card"><h2>Kompetensi</h2><p>Pilih 0 jika sudah diuji dan belum bisa. Biarkan kosong jika belum diuji. Foto proses atau hasil uji bisa ditambahkan bila diperlukan.</p>' +
     '<details data-panel="scale"><summary>Panduan level 0–5</summary><ol start="0">' +
     ["Belum bisa saat diuji", ...levels].map(level => '<li>' + level + '</li>').join("") +
     '</ol><p>Setiap level mencakup kemampuan level sebelumnya.</p></details></section>' +
@@ -1463,7 +1463,7 @@ function renderSummary() {
     });
   }
   const points = evidencePoints(audit);
-  updateProofIndicators(audit, new Set(points.map(point => point.path)));
+  updateProofIndicators(audit);
   metrics.push(["Bukti foto", points.filter(point => audit.photos?.[point.path]).length + " / " + points.length]);
   $("#metrics").innerHTML = metrics.map(([name, value]) => '<div><dt>' + esc(name) + '</dt><dd>' +
     esc(value) + '</dd></div>').join("");
@@ -1660,16 +1660,6 @@ $("#form").addEventListener("submit", event => {
     $("#feedback").textContent = "Tunggu sampai foto selesai disimpan.";
     return;
   }
-  const missing = evidencePoints(audit).filter(point => !audit.photos?.[point.path]);
-  if (missing.length) {
-    $("#feedback").textContent = "Audit masih berupa draf. " + missing.length + " poin belum punya foto. Lengkapi mulai dari " + missing[0].title + ".";
-    const slot = document.querySelector('[data-proof="' + missing[0].path + '"]');
-    for (let parent = slot?.parentElement; parent; parent = parent.parentElement) {
-      if (parent.tagName === "DETAILS") parent.open = true;
-    }
-    slot?.focus();
-    return;
-  }
   const previous = state.history;
   const record = JSON.parse(JSON.stringify(audit));
   state.history = [record, ...state.history.filter(item => item.id !== audit.id)];
@@ -1796,16 +1786,14 @@ async function compressPhoto(file) {
   }
 }
 
-function updateProofIndicators(audit, required) {
+function updateProofIndicators(audit) {
   document.querySelectorAll("[data-proof]").forEach(slot => {
     const path = slot.dataset.proof;
     const hasPhoto = Boolean(audit.photos?.[path]);
-    const needsPhoto = required.has(path);
     const loading = photoTasks.get(audit.id)?.has(path);
     const badge = slot.querySelector("[data-photo-status]");
-    badge.textContent = loading ? "Menyimpan…" : hasPhoto ? "Terpasang" : needsPhoto ? "Foto wajib" : "Belum ada foto";
+    badge.textContent = loading ? "Menyimpan…" : hasPhoto ? "Terpasang" : "Belum ada foto";
     badge.classList.toggle("good", hasPhoto && !loading);
-    slot.classList.toggle("missing", needsPhoto && !hasPhoto && !loading);
     slot.querySelector("[data-remove]").hidden = !hasPhoto;
     slot.querySelectorAll("button").forEach(button => { button.disabled = Boolean(loading); });
   });
