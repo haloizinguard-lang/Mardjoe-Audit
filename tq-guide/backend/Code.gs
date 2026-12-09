@@ -18,3 +18,19 @@ function getTQEvidence(reportId,fileId){const a=identity_();const row=reportRows
 function reviewTQReport(id,status,note){const a=identity_();if(!["Disetujui","Perlu revisi"].includes(status))throw Error("Status review tidak valid.");note=clean_(note,1000);if(status==="Perlu revisi"&&!note)throw Error("Catatan revisi wajib.");const lock=LockService.getScriptLock();lock.waitLock(30000);try{const rows=reportRows_(),i=rows.findIndex(r=>r[0]===id);if(i<0||!reviewer_(a,rows[i][2],rows[i][3]))throw Error("Akses review ditolak.");database_().getSheetByName("Reports").getRange(i+2,7,1,4).setValues([[status,safeCell_(note),a.email,new Date().toISOString()]]);return true}finally{lock.releaseLock()}}
 function saveTQSnapshot(snapshot){const a=identity_();if(!["lead","staff"].includes(a.role))throw Error("Akses ditolak.");if(!snapshot||typeof snapshot!=="object")throw Error("Data tidak valid.");const out={};Object.keys(snapshot).forEach(k=>{if((k.startsWith("tq-work-v3:"+a.role+":")||k.startsWith("tq-monitor:goals:"+a.role+":")||k.startsWith("tq-monitor:kpi:"+a.role+":")||k==="tq-monitor-sla-"+a.role||(a.role==="lead"&&k==="tq-monitor-project-padang")))out[k]=snapshot[k]});const str=JSON.stringify(out);if(str.length>45000)throw Error("Rekap terlalu besar; arsipkan data lama.");const lock=LockService.getScriptLock();lock.waitLock(30000);try{database_().getSheetByName("Monitoring").appendRow([new Date().toISOString(),a.email,a.role,str]);return true}finally{lock.releaseLock()}}
 function listTQSnapshots(){const a=identity_(),sh=database_().getSheetByName("Monitoring"),n=sh.getLastRow();if(n<2)return [];const latest={};sh.getRange(2,1,n-1,4).getDisplayValues().forEach(r=>{if(readable_(a,r[1],r[2]))latest[r[1]]={at:r[0],email:r[1],role:r[2],records:JSON.parse(r[3])}});return Object.values(latest)}
+
+// Run only in the Apps Script editor as owner, before deploying.
+function preflightTQ_(){
+ const p=props_(), users=JSON.parse(p.getProperty("TQ_USERS")||"{}");
+ const effective=String(Session.getEffectiveUser().getEmail()||"").toLowerCase();
+ if(users[effective]!=="manager")throw Error("Akun pemilik harus terdaftar sebagai manager.");
+ for(const role of ["manager","lead","staff"]){if(!Object.values(users).includes(role))throw Error("Belum ada email untuk role "+role);}
+ if(Object.keys(users).some(email=>!/^\S+@\S+\.\S+$/.test(email)||email!==email.toLowerCase()))throw Error("Gunakan email yang valid dan huruf kecil.");
+ const sheetId=p.getProperty("TQ_DB"),folderId=p.getProperty("TQ_FOLDER");if(!sheetId||!folderId)throw Error("Isi TQ_DB dan TQ_FOLDER terlebih dahulu.");
+ const file=DriveApp.getFileById(sheetId),folder=DriveApp.getFolderById(folderId);
+ for(const item of [file,folder]){if(item.getSharingAccess()!==DriveApp.Access.PRIVATE)throw Error("Database dan folder wajib private.");if(item.getEditors().length||item.getViewers().length)throw Error("Hapus akses langsung non-owner dari database/folder sebelum deploy.");}
+ const db=SpreadsheetApp.openById(sheetId),schemas={Reports:["ID","Submitted","Email","Role","Payload JSON","Attachments JSON","Review status","Review note","Reviewer","Reviewed at"],Monitoring:["Timestamp","Email","Role","Snapshot JSON"]};
+ for(const [name,headers] of Object.entries(schemas)){const sh=db.getSheetByName(name);if(!sh||JSON.stringify(sh.getRange(1,1,1,headers.length).getDisplayValues()[0])!==JSON.stringify(headers))throw Error("Struktur tab "+name+" tidak sesuai.");}
+ console.log("Preflight lulus: role, resource private, dan schema database. Uji autentikasi via URL deployment tetap wajib.");
+ return true;
+}
