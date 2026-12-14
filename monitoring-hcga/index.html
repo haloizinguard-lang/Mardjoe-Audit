@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Dashboard Kerja HCGA</title>
+<style>
+:root{color-scheme:light;--ink:#28211d;--muted:#6e6159;--line:#eae0d8;--paper:#fff;--bg:#faf6f1;--accent:#9d380c;--wash:#f8e8dc;--green:#226345;--shadow:0 7px 25px #47240d09;font:15px/1.5 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}a{color:var(--accent)}button{cursor:pointer;background:white;border:1px solid var(--line);color:var(--ink);padding:.55rem .78rem;border-radius:9px;font-weight:650}button:hover{border-color:var(--accent)}button:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:white}.ghost{background:transparent}.danger{color:#9c2820}input,select,textarea{border:1px solid var(--line);padding:.55rem .65rem;border-radius:8px;background:white;color:var(--ink);min-width:0}textarea{resize:vertical;width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cc793f;outline-offset:2px}[hidden]{display:none!important}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:780}.mark{width:31px;height:31px;display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:8px}.actions,.week,.filters,.tags,.tabs,.fields{display:flex;align-items:center;gap:8px;flex-wrap:wrap}main{padding:30px 0 55px}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.055em;line-height:1.04;margin:0 0 7px}h2{font-size:23px;letter-spacing:-.025em;margin:0 0 6px}p{margin:0}.muted,small{color:var(--muted)}.week{justify-content:flex-end}.week button{min-width:40px}.week input{max-width:155px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 20px}.stat,.panel,.target{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:11px 14px;text-align:left}.stat strong{font-size:25px;display:block;line-height:1.12}.stat span{color:var(--muted);font-weight:550}.stat[aria-pressed=true],.tabs [aria-pressed=true]{background:var(--wash);border-color:#d7a084;color:var(--accent)}.tabs{margin-bottom:11px}.panel{overflow:hidden}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px}.filters input{width:min(235px,100%)}.toolbar .actions{justify-content:flex-end}.task{border-top:1px solid var(--line);display:grid;grid-template-columns:24px minmax(0,1fr) minmax(120px,auto) 132px auto;gap:10px;align-items:start;padding:11px 13px}.task input[type=checkbox]{width:18px;height:18px;align-self:start;accent-color:var(--green);margin:7px 0 0}.task strong{display:block;overflow-wrap:anywhere}.task .note{white-space:pre-wrap;overflow-wrap:anywhere}.task time{padding-top:5px;color:var(--muted)}.task button,.task select{font-size:13px;padding:.33rem .48rem;width:100%}.task .task-body{padding-top:2px}.tag{display:inline-block;background:var(--wash);border-radius:5px;padding:1px 6px;color:#87310d;font-size:11px;font-weight:650;max-width:100%;overflow-wrap:anywhere}.tag.kpi{background:#e8edf4;color:#19446a}.tags{gap:4px;margin-top:4px}.late{color:#a12d20!important}.empty,.setup{padding:16px}.setup{margin:0 0 15px;background:var(--wash)}.setup .actions{margin-top:9px}.notice{min-height:1.5em;margin-top:9px;color:var(--accent)}
+.targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.target{padding:14px}.target h3{font-size:16px;margin:4px 0 6px;overflow-wrap:anywhere}.target p,.target details{white-space:pre-line;overflow-wrap:anywhere}.target details{margin:7px 0;color:var(--muted)}.target summary{cursor:pointer}.target footer{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.target .counts{background:var(--wash);font-size:13px}.target input{width:105px}.subhead{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+dialog{padding:20px;border:1px solid var(--line);border-radius:15px;width:min(570px,calc(100% - 22px));max-height:90vh;color:var(--ink);box-shadow:0 20px 70px #22120640}dialog::backdrop{background:#241a1670}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:650}.form .fields>*{flex:1}.form fieldset{border:1px solid var(--line);border-radius:9px;min-width:0}.form legend{font-weight:700}.form fieldset label{display:flex;align-items:start;gap:6px;font-size:13px;font-weight:500;padding:2px 0}.form fieldset input{margin-top:4px;accent-color:var(--accent)}.checks{display:grid;gap:7px;grid-template-columns:1fr 1fr}.dialog-footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:6px}.dialog-footer .danger{margin-right:auto}
+@media(max-width:700px){.wrap{width:calc(100% - 22px)}.hero,.toolbar{align-items:stretch;flex-direction:column}.week,.toolbar .actions{justify-content:flex-start}main{padding-top:20px}.targets{grid-template-columns:1fr}.task{grid-template-columns:19px minmax(0,1fr) auto;gap:7px;padding:10px}.task .task-body{grid-column:2/-1}.task time{grid-column:2;padding-top:0}.task select{grid-column:2;grid-row:auto;width:max-content;max-width:100%}.task button{grid-column:3;grid-row:3}.stats{gap:5px}.stat{padding:8px}.stat span{font-size:11px}.head{align-items:start}.head .actions{justify-content:flex-end}.head button{font-size:12px;padding:.42rem}.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="mark" aria-hidden="true">✓</span> Dashboard Kerja HCGA</div><div class="actions"><button type="button" id="import">Impor data</button><button type="button" id="export">Unduh backup</button><input type="file" id="file" accept=".json,application/json" hidden></div></div></header>
+<main class="wrap">
+<div class="hero"><div><h1>Agenda Mingguan</h1><p id="period" class="muted"></p></div><div class="week"><button id="prev" aria-label="Minggu sebelumnya">‹</button><input type="date" id="week" aria-label="Pilih tanggal dalam minggu kerja"><button id="next" aria-label="Minggu berikutnya">›</button><button class="ghost" id="current">Minggu ini</button></div></div>
+<div id="setup" class="panel setup" hidden><strong>Muat data awal</strong><p>Impor file data untuk memuat agenda, Goals, dan KPI. Perubahan disimpan di browser ini.</p><div class="actions"><button id="setupImport" class="primary">Impor file</button></div></div>
+<div class="stats" id="stats" aria-label="Filter ringkasan tugas"></div>
+<nav class="tabs" aria-label="Tampilan dashboard"><button data-view="tasks" aria-pressed="true">Tugas</button><button data-view="goals" aria-pressed="false">Goals</button><button data-view="kpis" aria-pressed="false">KPI</button></nav>
+<section id="tasks" class="panel" aria-label="Daftar tugas">
+<div class="toolbar"><div class="filters"><input type="search" id="search" placeholder="Cari tugas" aria-label="Cari tugas"><select id="targetFilter" aria-label="Filter target"></select></div><div class="actions"><button id="carry" title="Salin tugas terbuka dari minggu sebelumnya">Bawa tugas sebelumnya</button><button id="paste">Tempel daftar</button><button id="add" class="primary">+ Tugas</button></div></div>
+<div id="taskList"></div></section>
+<section id="goals" aria-label="Daftar Goals" hidden></section>
+<section id="kpis" aria-label="Daftar KPI" hidden></section>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+</main>
+<dialog id="taskDialog" aria-labelledby="taskHeading">
+<form id="taskForm" class="form">
+<h2 id="taskHeading">Tugas baru</h2>
+<label>Tugas <input required id="title" maxlength="240"></label>
+<div class="fields"><label>Status <select id="status"></select></label><label>Tanggal <input id="date" type="date"></label><label>Jam WIB <input id="time" type="time"></label></div>
+<label>Catatan atau tindak lanjut <textarea id="note" rows="2" maxlength="2000"></textarea></label>
+<div id="checks" class="checks"></div>
+<div class="dialog-footer"><button id="delete" class="danger" type="button">Hapus tugas</button><button type="button" data-close>Batal</button><button type="submit" class="primary">Simpan</button></div>
+</form>
+</dialog>
+<dialog id="pasteDialog" aria-labelledby="pasteHeading">
+<form id="pasteForm" class="form"><h2 id="pasteHeading">Tempel daftar mingguan</h2><label>Daftar tugas <textarea id="lines" rows="9" required placeholder="- Presentasi AM - Rabu Jam 10.00&#10;- Meeting trainer senin - done"></textarea></label><small>Satu tugas per baris. Hari, jam, dan status seperti “Done” dikenali saat dicantumkan. Kaitkan target melalui Edit.</small><div class="dialog-footer"><button type="button" data-close>Batal</button><button type="submit" class="primary">Masukkan tugas</button></div></form>
+</dialog>
+<script>
+'use strict';
+const key = 'hcga-monitoring-v1';
+const statuses = {todo:'Belum', doing:'Dikerjakan', waiting:'Menunggu', done:'Selesai'};
+const weekdays = ['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
+const byId = id => document.getElementById(id);
+const dateInJakarta = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta'}).format(new Date());
+const parseDate = value => new Date(value + 'T00:00:00Z');
+const shift = (value, days) => {
+  const date = parseDate(value);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0,10);
+};
+const monday = value => shift(value, -(parseDate(value).getUTCDay() + 6) % 7);
+const niceDate = (value, options) => new Intl.DateTimeFormat('id-ID',{...options,timeZone:'UTC'}).format(parseDate(value));
+const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(parseDate(value).getTime()) && parseDate(value).toISOString().slice(0,10) === value;
+const blank = () => ({sources:{},goals:[],kpis:[],tasks:[],actuals:{}});
+const validText = value => typeof value === 'string';
+let state = {version:1,week:monday(dateInJakarta()),data:blank()};
+let filter = 'all';
+let search = '';
+let linked = '';
+let view = 'tasks';
+let editing = '';
+let month = state.week.slice(0,7);
+let storageFailed = false;
+
+function validate(input){
+  if(input?.version !== 1 || !validDate(input.week) || !input.data) throw new Error('Format file dashboard tidak sesuai.');
+  const {sources,goals,kpis,tasks,actuals} = input.data;
+  if(!sources || !actuals || ![goals,kpis,tasks].every(Array.isArray)) throw new Error('Data dashboard belum lengkap.');
+  for(const [kind, list, prefix] of [['goals',goals,'G'],['kpis',kpis,'K']]){
+    if(list.some(item => !item || !new RegExp('^'+prefix+'[0-9]+$').test(item.id) || ![item.title,item.target,item.method].every(validText) || !Number.isInteger(item.row))) throw new Error('Referensi Goals atau KPI tidak valid.');
+    if(new Set(list.map(item => item.id)).size !== list.length) throw new Error('Ada target yang duplikat.');
+    if(sources[kind] && !sourceUrl(sources[kind])) throw new Error('Tautan sumber Google Sheets tidak valid.');
+  }
+  if(tasks.some(task => !task || ![task.id,task.title,task.note].every(validText) || !task.title.trim() || !Object.hasOwn(statuses,task.status) || !validDate(task.week) || task.week !== monday(task.week) || !(task.date === '' || validDate(task.date)) || !validText(task.time) || (task.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(task.time)) || !Array.isArray(task.goals) || !Array.isArray(task.kpis) || ![...task.goals,...task.kpis].every(validText))) throw new Error('Ada tugas dengan format tidak valid.');
+  if(new Set(tasks.map(task => task.id)).size !== tasks.length) throw new Error('Ada tugas yang duplikat.');
+  if(typeof actuals !== 'object' || Array.isArray(actuals)) throw new Error('Format realisasi KPI tidak valid.');
+  input.week = monday(input.week);
+  return input;
+}
+function sourceUrl(value,row){
+  if(!validText(value) || !/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/edit#gid=\d+$/.test(value)) return '';
+  return value + (row ? '&range=A'+row : '');
+}
+function say(message){
+  byId('notice').textContent = message;
+}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state)); storageFailed = false; return true;}
+  catch{storageFailed = true; say('Browser tidak bisa menyimpan perubahan. Unduh backup sebelum menutup halaman.'); return false;}
+}
+function node(name, text, className){
+  const item = document.createElement(name);
+  if(text != null) item.textContent = text;
+  if(className) item.className = className;
+  return item;
+}
+function option(value,label){
+  const item = node('option',label);
+  item.value = value;
+  return item;
+}
+function button(text,fn,className){
+  const item = node('button',text,className);
+  item.type = 'button';
+  item.addEventListener('click',fn);
+  return item;
+}
+function sourceLink(url,label,row){
+  const href = sourceUrl(url,row);
+  if(!href) return document.createTextNode('');
+  const a = node('a',label);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+function weekly(){return state.data.tasks.filter(task => task.week === state.week);}
+function updateStatus(task,status){
+  task.status = status;
+  save();
+  render();
+  if(!storageFailed) say('Status disimpan.');
+}
+function statusPicker(value){
+  const select = node('select');
+  select.append(...Object.entries(statuses).map(([id,label]) => option(id,label)));
+  select.value = value;
+  return select;
+}
+function showView(nextView){
+  view = nextView;
+  document.querySelectorAll('[data-view]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.view === view)));
+  for(const id of ['tasks','goals','kpis']) byId(id).hidden = id !== view;
+  render();
+}
+function setWeek(value){
+  if(!validDate(value)) return;
+  state.week = monday(value);
+  month = state.week.slice(0,7);
+  save();
+  render();
+}
+function render(){
+  const start = state.week;
+  byId('week').value = start;
+  const friday = shift(start,4);
+  const startLabel = niceDate(start,start.slice(0,7) === friday.slice(0,7) ? {day:'numeric'} : {day:'numeric',month:'long',year:'numeric'});
+  byId('period').textContent = 'Senin–Jumat, '+startLabel+'–'+niceDate(friday,{day:'numeric',month:'long',year:'numeric'});
+  const {goals,kpis,tasks} = state.data;
+  byId('setup').hidden = Boolean(goals.length || kpis.length || tasks.length);
+  const weekTasks = weekly();
+  const stats = [['all','Semua',weekTasks.length],['open','Terbuka',weekTasks.filter(t => t.status !== 'done').length],['waiting','Menunggu',weekTasks.filter(t => t.status === 'waiting').length],['done','Selesai',weekTasks.filter(t => t.status === 'done').length]];
+  byId('stats').replaceChildren(...stats.map(([id,label,total]) => {
+    const item = button('',() => {filter=id; showView('tasks');},'stat');
+    item.setAttribute('aria-pressed',String(filter===id && view==='tasks'));
+    item.append(node('strong',total),node('span',label));
+    return item;
+  }));
+  if(view === 'tasks') renderTasks(weekTasks);
+  else renderTargets(view,weekTasks);
+}
+function renderTasks(weekTasks){
+  const {goals,kpis,tasks} = state.data;
+  const targetFilter = byId('targetFilter');
+  targetFilter.replaceChildren(option('','Semua target'),option('none','Tanpa kaitan'));
+  for(const [label,list] of [['Goals',goals],['KPI',kpis]]){
+    if(!list.length) continue;
+    const group = node('optgroup');
+    group.label = label;
+    group.append(...list.map(item => option(item.id,item.id+' · '+item.title)));
+    targetFilter.append(group);
+  }
+  targetFilter.value = linked;
+  byId('search').value = search;
+  byId('carry').disabled = !tasks.some(task => task.week === shift(state.week,-7) && task.status !== 'done' && !weekTasks.some(copy => copy.carryFrom === task.id));
+  const shown = weekTasks.filter(task => {
+    const tags = [...task.goals,...task.kpis];
+    const matchesStatus = filter === 'all' || (filter === 'open' ? task.status !== 'done' : task.status === filter);
+    const matchesTarget = !linked || (linked === 'none' ? tags.length === 0 : tags.includes(linked));
+    return matchesStatus && matchesTarget && (task.title+' '+task.note).toLowerCase().includes(search.toLowerCase());
+  }).sort((a,b) => Number(a.status==='done')-Number(b.status==='done') || (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99:99').localeCompare(b.time || '99:99'));
+  const targets = new Map([...goals,...kpis].map(item => [item.id,item]));
+  const today = dateInJakarta();
+  byId('taskList').replaceChildren(...shown.map(task => {
+    const row = node('article',null,'task');
+    const check = node('input');
+    check.type = 'checkbox';
+    check.checked = task.status === 'done';
+    check.setAttribute('aria-label','Tandai selesai: '+task.title);
+    check.addEventListener('change',() => updateStatus(task,check.checked ? 'done' : 'todo'));
+    const body = node('div',null,'task-body');
+    body.append(node('strong',task.title));
+    if(task.note) body.append(node('small',task.note,'note'));
+    const tags = node('div',null,'tags');
+    for(const id of [...task.goals,...task.kpis]){
+      const target = targets.get(id);
+      if(!target) continue;
+      const tag = node('span',id,id.startsWith('K') ? 'tag kpi' : 'tag');
+      tag.title = target.title;
+      tag.setAttribute('aria-label',id+' '+target.title);
+      tags.append(tag);
+    }
+    if(tags.childElementCount) body.append(tags);
+    const overdue = task.status !== 'done' && task.date && task.date < today;
+    const when = node('time',task.date ? niceDate(task.date,{weekday:'short',day:'numeric',month:'short'})+(task.time ? ' · '+task.time : '') : 'Tanpa jadwal',overdue ? 'late' : '');
+    if(task.date) when.dateTime = task.date+(task.time ? 'T'+task.time+'+07:00' : '');
+    const select = statusPicker(task.status);
+    select.setAttribute('aria-label','Status: '+task.title);
+    select.addEventListener('change',() => updateStatus(task,select.value));
+    const edit = button('Edit',() => openTask(task));
+    edit.setAttribute('aria-label','Edit: '+task.title);
+    row.append(check,body,when,select,edit);
+    return row;
+  }));
+  if(!shown.length) byId('taskList').append(node('p',weekTasks.length ? 'Tidak ada tugas sesuai filter.' : 'Agenda minggu ini masih kosong.', 'empty muted'));
+}
+function renderTargets(kind,weekTasks){
+  const isKpi = kind === 'kpis';
+  const section = byId(kind);
+  const sub = node('div',null,'subhead');
+  const heading = node('div');
+  heading.append(node('h2',isKpi ? 'KPI Manager HR' : 'Goals Manager HR'),node('p',isKpi ? 'Tugas terkait dihitung per minggu. Isi realisasi dari hasil pengukuran bulanan.' : 'Lihat tugas minggu ini yang mendukung tiap sasaran.','muted'));
+  sub.append(heading);
+  const tools = node('div',null,'actions');
+  if(isKpi){
+    const input = node('input');
+    input.type = 'month';
+    input.value = month;
+    input.setAttribute('aria-label','Bulan realisasi KPI');
+    input.addEventListener('change',() => {if(input.value){month=input.value;renderTargets(kind,weekTasks);}});
+    tools.append(input);
+  }
+  tools.append(sourceLink(state.data.sources[kind],'Buka sheet sumber'));
+  sub.append(tools);
+  const cards = node('div',null,'targets');
+  for(const target of state.data[kind]){
+    const card = node('article',null,'target');
+    const related = weekTasks.filter(task => task[kind].includes(target.id));
+    card.append(node('span',target.id,isKpi ? 'tag kpi' : 'tag'),node('h3',target.title),node('p',target.target));
+    if(target.method){
+      const details = node('details');
+      details.append(node('summary',isKpi ? 'Cara ukur' : 'Keterangan'),node('p',target.method));
+      card.append(details);
+    }
+    const footer = node('footer');
+    const completed = related.filter(task => task.status === 'done').length;
+    footer.append(button(related.length ? completed+'/'+related.length+' tugas selesai' : '0 tugas minggu ini',() => {linked=target.id;search='';filter='all';showView('tasks');},'counts'));
+    footer.append(sourceLink(state.data.sources[kind],'Lihat di sheet',target.row));
+    card.append(footer);
+    if(isKpi){
+      const actual = node('input');
+      actual.type = 'text';
+      actual.inputMode = 'decimal';
+      actual.placeholder = '0–100';
+      actual.maxLength = 8;
+      const label = node('label','Realisasi (%) ');
+      const monthKey = month;
+      actual.value = state.data.actuals[monthKey]?.[target.id] ?? '';
+      actual.setAttribute('aria-label','Realisasi (%) '+target.id);
+      actual.addEventListener('change',() => {
+        const raw = actual.value.trim().replace(',','.');
+        const value = Number(raw);
+        if(raw && (!/^\d+(?:\.\d+)?$/.test(raw) || value > 100)){
+          say('Isi realisasi dengan angka 0–100.');
+          actual.value = state.data.actuals[monthKey]?.[target.id] ?? '';
+          return;
+        }
+        state.data.actuals[monthKey] ??= {};
+        if(raw) state.data.actuals[monthKey][target.id] = value;
+        else delete state.data.actuals[monthKey][target.id];
+        if(save()) say('Realisasi KPI disimpan.');
+      });
+      label.append(actual);
+      const actualFooter = node('footer');
+      actualFooter.append(label,node('small','Bobot '+target.weight));
+      card.append(actualFooter);
+    }
+    cards.append(card);
+  }
+  section.replaceChildren(sub,cards);
+  if(!cards.childElementCount) section.append(node('p','Impor file data untuk memuat target.', 'empty muted'));
+}
+function newTask(title=''){
+  return {id:crypto.randomUUID(),title,week:state.week,status:'todo',date:'',time:'',note:'',goals:[],kpis:[]};
+}
+function openTask(task){
+  editing = task?.id || '';
+  byId('taskHeading').textContent = task ? 'Edit tugas' : 'Tugas baru';
+  for(const field of ['title','date','time','note']) byId(field).value = task?.[field] || '';
+  byId('status').value = task?.status || 'todo';
+  byId('delete').hidden = !task;
+  const checks = byId('checks');
+  checks.replaceChildren();
+  for(const [kind,caption] of [['goals','Goals terkait'],['kpis','KPI terkait']]){
+    if(!state.data[kind].length) continue;
+    const field = node('fieldset');
+    field.append(node('legend',caption));
+    for(const target of state.data[kind]){
+      const check = node('input');
+      check.name = kind;
+      check.type = 'checkbox';
+      check.value = target.id;
+      check.checked = Boolean(task?.[kind].includes(target.id));
+      const label = node('label');
+      label.append(check,document.createTextNode(target.id+' · '+target.title));
+      field.append(label);
+    }
+    checks.append(field);
+  }
+  byId('taskDialog').showModal();
+}
+function readLines(text){
+  return text.split(/\r?\n/).map(line => {
+    const clean = line.replace(/[\u200B-\u200F\uFEFF]/g,'').replace(/^\s*(?:(?:[-–—•*]+|\d+[.)])\s*)+/,'').trim();
+    if(!clean || /^task\s+senin/i.test(clean)) return null;
+    const parts = clean.split(/\s+[-–—]\s+/);
+    const title = parts.shift();
+    const suffix = parts.join(' - ');
+    const task = newTask(title.slice(0,240));
+    const lowered = (suffix || title).toLowerCase().replace(/['’]/g,'');
+    const day = weekdays.findIndex(value => new RegExp('\\b'+value+'\\b').test(lowered));
+    if(day >= 0) task.date = shift(state.week,day);
+    const time = /\b(?:jam|pukul)\s*([01]?\d|2[0-3])(?:[.:]([0-5]\d))?\b/i.exec(lowered);
+    if(time && task.date) task.time = time[1].padStart(2,'0')+':'+(time[2] || '00');
+    if(/(?:^|\s)(?:done|selesai|sudah selesai)\s*[.!]?$/i.test(suffix)) task.status = 'done';
+    else if(/\b(?:menunggu|belum\s+di\s?jawab|belum\s+ada)\b/.test(lowered)) task.status = 'waiting';
+    else if(/\b(?:dikerjakan|on progress|proses)\b/i.test(suffix)) task.status = 'doing';
+    if(suffix && !/^(?:done|selesai|sudah selesai|belum)[.!]?$/i.test(suffix.trim())) task.note = suffix.slice(0,2000);
+    return task;
+  }).filter(Boolean);
+}
+
+try{
+  const saved = localStorage.getItem(key);
+  if(saved) state = validate(JSON.parse(saved));
+}catch{say('Data sebelumnya tidak bisa dimuat. Impor backup untuk memulihkannya.');}
+month = state.week.slice(0,7);
+const statusControl = byId('status');
+statusControl.append(...statusPicker('todo').options);
+byId('prev').onclick = () => setWeek(shift(state.week,-7));
+byId('next').onclick = () => setWeek(shift(state.week,7));
+byId('current').onclick = () => setWeek(dateInJakarta());
+byId('week').onchange = event => setWeek(event.target.value);
+byId('search').oninput = event => {search=event.target.value;renderTasks(weekly());};
+byId('targetFilter').onchange = event => {linked=event.target.value;renderTasks(weekly());};
+document.querySelectorAll('[data-view]').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
+document.querySelectorAll('[data-close]').forEach(close => close.onclick = () => close.closest('dialog').close());
+byId('add').onclick = () => openTask();
+byId('paste').onclick = () => {byId('pasteForm').reset();byId('pasteDialog').showModal();};
+byId('pasteForm').onsubmit = event => {
+  event.preventDefault();
+  const existing = new Set(weekly().map(task => task.title.toLowerCase()));
+  const tasks = readLines(byId('lines').value).filter(task => {
+    const title = task.title.toLowerCase();
+    if(existing.has(title)) return false;
+    existing.add(title);
+    return true;
+  });
+  byId('pasteDialog').close();
+  state.data.tasks.push(...tasks);
+  if(tasks.length){filter='all';search='';linked='';render();}
+  if(save()) say(tasks.length ? tasks.length+' tugas ditambahkan.' : 'Tidak ada tugas baru untuk ditambahkan.');
+};
+byId('taskForm').onsubmit = event => {
+  event.preventDefault();
+  const title = byId('title').value.trim();
+  const date = byId('date').value;
+  const time = byId('time').value;
+  if(!title || (time && !date)){say(!title ? 'Isi nama tugas.' : 'Isi tanggal sebelum menambahkan jam.');window.alert(byId('notice').textContent);return;}
+  const task = state.data.tasks.find(item => item.id === editing) || newTask();
+  const fields = new FormData(byId('taskForm'));
+  Object.assign(task,{title,date,time,status:byId('status').value,note:byId('note').value.trim(),goals:fields.getAll('goals'),kpis:fields.getAll('kpis')});
+  if(!editing){state.data.tasks.push(task);filter='all';search='';linked='';}
+  byId('taskDialog').close();
+  render();
+  if(save()) say('Tugas disimpan.');
+};
+byId('delete').onclick = () => {
+  if(!editing || !window.confirm('Hapus tugas ini?')) return;
+  state.data.tasks = state.data.tasks.filter(task => task.id !== editing);
+  byId('taskDialog').close();
+  render();
+  if(save()) say('Tugas dihapus.');
+};
+byId('carry').onclick = () => {
+  const previous = shift(state.week,-7);
+  const copied = new Set(weekly().map(task => task.carryFrom));
+  const tasks = state.data.tasks.filter(task => task.week === previous && task.status !== 'done' && !copied.has(task.id));
+  for(const task of tasks) state.data.tasks.push({...task,id:crypto.randomUUID(),week:state.week,date:'',time:'',carryFrom:task.id});
+  filter='all';search='';linked='';
+  render();
+  if(save()) say(tasks.length+' tugas terbuka disalin. Isi jadwal baru bila perlu.');
+};
+byId('import').onclick = byId('setupImport').onclick = () => byId('file').click();
+byId('file').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if(!file) return;
+  try{
+    const incoming = validate(JSON.parse(await file.text()));
+    const hasData = Boolean(state.data.tasks.length || state.data.goals.length || state.data.kpis.length || Object.keys(state.data.actuals).length);
+    if(hasData && !window.confirm('Impor akan mengganti isi dashboard di browser ini dengan isi file. Lanjutkan?')) return;
+    state = incoming;month = state.week.slice(0,7);filter='all';search='';linked='';
+    showView('tasks');
+    if(save()) say('Data berhasil dimuat.');
+  }catch(error){say(error instanceof SyntaxError ? 'File JSON tidak terbaca.' : error.message);}
+};
+byId('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  const link = node('a');
+  link.href = url;
+  link.download = 'Dashboard-HCGA-backup-'+dateInJakarta()+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+render();
+</script>
+</body>
+</html>
