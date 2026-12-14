@@ -7,13 +7,181 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Dashboard Kerja HCGA</title>
 <style>
-:root{color-scheme:light;--ink:#282114;--muted:#665a40;--line:#e9ddb6;--paper:#fff;--bg:#fffbeb;--accent:#705200;--yellow:#ffd32f;--wash:#fff1b6;--green:#226345;--shadow:0 7px 25px #6b4f000d;font:15px/1.5 system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}a{color:var(--accent)}button{cursor:pointer;background:white;border:1px solid var(--line);color:var(--ink);padding:.55rem .78rem;border-radius:9px;font-weight:650}button:hover{border-color:var(--accent)}button:disabled{opacity:.48;cursor:default}.primary{background:var(--yellow);border-color:#b88b02;color:var(--ink)}.ghost{background:transparent}.danger{color:#9c2820}input,select,textarea{border:1px solid var(--line);padding:.55rem .65rem;border-radius:8px;background:white;color:var(--ink);min-width:0}textarea{resize:vertical;width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9a7608;outline-offset:2px}[hidden]{display:none!important}
-header{background:#f9f6ec;border-bottom:1px solid var(--line)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:780}.brand-logo{display:block;width:clamp(95px,22vw,147px);height:auto;flex:none}.brand-title{border-left:1px solid var(--line);padding-left:10px}.actions,.week,.filters,.tags,.tabs,.fields{display:flex;align-items:center;gap:8px;flex-wrap:wrap}main{padding:30px 0 55px}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;padding:clamp(15px,3vw,28px);background:linear-gradient(115deg,#ffe87c,var(--yellow));border:1px solid #edc42a;border-radius:15px}.hero .muted{color:#493803}.hero .ghost{background:#fff8da}h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.055em;line-height:1.04;margin:0 0 7px}h2{font-size:23px;letter-spacing:-.025em;margin:0 0 6px}p{margin:0}.muted,small{color:var(--muted)}.week{justify-content:flex-end}.week button{min-width:40px}.week input{max-width:155px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 20px}.stat,.panel,.target{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat{padding:11px 14px;text-align:left}.stat strong{font-size:25px;display:block;line-height:1.12}.stat span{color:var(--muted);font-weight:550}.stat[aria-pressed=true],.tabs [aria-pressed=true]{background:var(--wash);border-color:#c59916;color:var(--accent)}.tabs{margin-bottom:11px}.panel{overflow:hidden}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px}.filters input{width:min(235px,100%)}.toolbar .actions{justify-content:flex-end}.task{border-top:1px solid var(--line);display:grid;grid-template-columns:24px minmax(0,1fr) minmax(120px,auto) 132px auto;gap:10px;align-items:start;padding:11px 13px}.task input[type=checkbox]{width:18px;height:18px;align-self:start;accent-color:var(--green);margin:7px 0 0}.task strong{display:block;overflow-wrap:anywhere}.task .note{white-space:pre-wrap;overflow-wrap:anywhere}.task time{padding-top:5px;color:var(--muted)}.task button,.task select{font-size:13px;padding:.33rem .48rem;width:100%}.task .task-body{padding-top:2px}.tag{display:inline-block;background:var(--wash);border-radius:5px;padding:1px 6px;color:#654800;font-size:11px;font-weight:650;max-width:100%;overflow-wrap:anywhere}.tag.kpi{background:#e8edf4;color:#19446a}.tags{gap:4px;margin-top:4px}.late{color:#a12d20!important}.empty,.setup{padding:16px}.setup{margin:0 0 15px;background:var(--wash)}.setup .actions{margin-top:9px}.notice{color:var(--accent)}.notice:not(:empty){margin:9px 0;padding:8px 11px;border-radius:8px;background:var(--wash)}
-.targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.target{padding:14px}.target h3{font-size:16px;margin:4px 0 6px;overflow-wrap:anywhere}.target p,.target details{white-space:pre-line;overflow-wrap:anywhere}.target details{margin:7px 0;color:var(--muted)}.target summary{cursor:pointer}.target-week{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.target-week h4{font-size:14px;margin:0 0 4px}.target-week-list{padding:0;margin:0;list-style:none}.target-week-list li{display:grid;padding:5px 0}.target-task{text-align:left;border:0;padding:0;background:transparent;color:var(--accent);font-weight:650;width:fit-content}.target-task:hover{text-decoration:underline}.tag.automatic{background:#e7f0e8;color:#22543d}.goal-steps{margin:7px 0 0;padding-left:20px}.goal-steps li+li{margin-top:5px}.target footer{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:10px}.target .counts{background:var(--wash);font-size:13px}.target input{width:105px}.subhead{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
-dialog{padding:20px;border:1px solid var(--line);border-radius:15px;width:min(570px,calc(100% - 22px));max-height:90vh;color:var(--ink);box-shadow:0 20px 70px #22120640}dialog::backdrop{background:#241a1670}.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:650}.form .fields>*{flex:1}.form fieldset{border:1px solid var(--line);border-radius:9px;min-width:0}.form legend{font-weight:700}.form fieldset label{display:flex;align-items:start;gap:6px;font-size:13px;font-weight:500;padding:2px 0}.form fieldset input{margin-top:4px;accent-color:var(--accent)}.checks{display:grid;gap:7px;grid-template-columns:1fr 1fr}.dialog-footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:6px}.dialog-footer .danger{margin-right:auto}
-@media(max-width:700px){.wrap{width:calc(100% - 22px)}.hero,.toolbar{align-items:stretch;flex-direction:column}.week,.toolbar .actions{justify-content:flex-start}main{padding-top:20px}.targets{grid-template-columns:1fr}.task{grid-template-columns:19px minmax(0,1fr) auto;gap:7px;padding:10px}.task .task-body{grid-column:2/-1}.task time{grid-column:2;padding-top:0}.task select{grid-column:2;grid-row:auto;width:max-content;max-width:100%}.task button{grid-column:3;grid-row:3}.stats{gap:5px}.stat{padding:8px}.stat span{font-size:11px}.head .brand{gap:6px;font-size:12px}.head .brand-title{padding-left:6px}.head .actions{justify-content:flex-end}.head button{font-size:12px;padding:.42rem}.checks{grid-template-columns:1fr}}
+:root {
+  color-scheme: light;
+  --ink: #211d13;
+  --muted: #665e4d;
+  --paper: #fff;
+  --bg: #f7f4eb;
+  --line: #e8e1d1;
+  --accent: #705000;
+  --yellow: #ffd32f;
+  --wash: #fff3c5;
+  --green: #176149;
+  --shadow: 0 6px 24px #3a2d1009;
+  font: 15px/1.5 Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, input, select, textarea { touch-action: manipulation; }
+a { color: var(--accent); text-underline-offset: 3px; }
+p, h1, h2, h3, h4 { margin: 0; }
+button {
+  cursor: pointer; min-height: 42px; border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 13px; background: var(--paper); font-weight: 700;
+}
+button:hover { border-color: #ae8f43; }
+button:disabled { opacity: .44; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #946600; outline-offset: 2px;
+}
+input, select, textarea {
+  min-width: 0; min-height: 42px; border: 1px solid #ded7c8; border-radius: 9px;
+  padding: 8px 11px; background: var(--paper);
+}
+textarea { width: 100%; resize: vertical; }
+input[type=checkbox] { min-height: 0; accent-color: var(--green); }
+.primary { background: var(--yellow); border-color: #d5a908; }
+.primary:hover { background: #ffdb58; }
+.danger { color: #972d24; }
+.muted, small { color: var(--muted); }
+.wrap { width: min(1180px, calc(100% - 48px)); margin: auto; }
+header { background: #faf7ef; border-bottom: 1px solid var(--line); }
+.head, .brand, .week, .actions, .filters, .fields { display: flex; align-items: center; gap: 10px; }
+.head { min-height: 75px; justify-content: space-between; padding-block: 10px; }
+.brand-logo { width: clamp(99px, 15vw, 143px); height: auto; flex: none; }
+.brand-title { padding-left: 13px; border-left: 1px solid #d8cfbd; font-size: 15px; font-weight: 700; }
+main { padding-block: 25px 60px; }
+.hero {
+  display: flex; align-items: end; justify-content: space-between; gap: 18px; min-width: 0;
+  padding: clamp(18px, 3.5vw, 32px); border: 1px solid #e5b81a; border-radius: 18px;
+  background: linear-gradient(114deg, #ffea8a 0%, #ffd32f 76%); box-shadow: var(--shadow);
+}
+h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.05; letter-spacing: -.055em; }
+h2 { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; letter-spacing: -.025em; }
+#period { margin-top: 7px; color: #514208; font-weight: 700; }
+.week { justify-content: end; flex-wrap: wrap; gap: 6px; }
+.week button, .week input { border-color: #d2b44f; }
+.week button { background: #fff9df; }
+.week button:not(.ghost) { min-width: 42px; padding: 5px 10px; font-size: 21px; line-height: 1; }
+.week input { width: 145px; background: #fffdf5; }
+.tabs {
+  display: flex; align-items: stretch; gap: 5px; flex-wrap: wrap; margin-block: 17px 0;
+  padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: #efe9da;
+}
+.tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; border-color: transparent; background: transparent; }
+.tabs button[aria-pressed=true] { background: white; border-color: #dec77d; color: var(--accent); box-shadow: var(--shadow); }
+.tab-count { min-width: 26px; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 100px; background: #e4dece; color: #4f4532; }
+.tabs button[aria-pressed=true] .tab-count { background: var(--wash); color: var(--accent); }
+.work-area, .reference-area { margin-top: 15px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 13px; }
+.stat { padding: 10px 13px; text-align: left; box-shadow: var(--shadow); }
+.stat strong { display: block; font-size: 23px; line-height: 1.08; color: var(--ink); }
+.stat span { color: var(--muted); font-size: 13px; }
+.stat[aria-pressed=true] { border-color: #c5a341; background: #fff8dc; }
+.stat[aria-pressed=true] span { color: var(--accent); }
+.panel, .target {
+  min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: var(--shadow);
+}
+.toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 15px; padding: 14px; border-bottom: 1px solid var(--line);
+}
+.filters, .actions, .fields { flex-wrap: wrap; }
+.filters { flex: 1 1 310px; }
+.filters input, .filters select { width: 0; min-width: 138px; max-width: 235px; flex: 1 1 0; }
+.group-title {
+  padding: 7px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: #fcf9f1; color: var(--muted); font-size: 13px; font-weight: 700;
+}
+.task-group:first-child .group-title { border-top: 0; }
+.task {
+  display: grid; grid-template-columns: 22px minmax(0,1fr) 140px auto; align-items: start;
+  gap: 10px; padding: 11px 14px;
+}
+.task + .task { border-top: 1px solid #f0ece3; }
+.task:hover { background: #fffefa; }
+.task > input[type=checkbox] { width: 17px; height: 17px; margin: 6px 0 0; }
+.task-meta, .tags { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.task-body { overflow-wrap: anywhere; }
+.task-body strong { display: block; margin-top: 2px; }
+.task-body .note { display: block; white-space: pre-wrap; margin-top: 2px; }
+.task time { color: var(--muted); font-size: 12px; margin-right: 6px; }
+.task select { width: 100%; font-weight: 700; font-size: 13px; }
+.task-actions { display: contents; }
+.task .edit { min-width: 54px; }
+.status[data-status=doing] { background: #edf4fc; border-color: #d7e5f3; color: #20507d; }
+.status[data-status=waiting] { background: #fff4d5; border-color: #ead69d; color: #6b4d08; }
+.status[data-status=done] { background: #e7f4ee; border-color: #cde6d8; color: #215941; }
+.tag { font-size: 11px; font-weight: 700; background: var(--wash); color: #654800; padding: 1px 6px; border-radius: 5px; max-width: 100%; }
+.tag.kpi { background: #eaf0f8; color: #1e4f78; }
+.tag.automatic { background: #e7f4ed; color: #22583e; }
+.late { color: #9e2b23 !important; font-weight: 700; }
+.setup, .empty { padding: 14px 16px; }
+.setup { margin-top: 14px; background: var(--wash); }
+.notice { color: var(--accent); }
+.notice:not(:empty) { margin-top: 12px; padding: 7px 12px; border: 1px solid #ead694; border-radius: 8px; background: var(--wash); }
+.subhead { display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap; }
+.subhead .muted { margin-top: 4px; }
+.targets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin-top: 14px; }
+.target { padding: 16px; overflow-wrap: anywhere; }
+.target h3 { font-size: 17px; line-height: 1.25; margin: 5px 0 7px; }
+.target p, .target details { white-space: pre-line; }
+.target details { color: var(--muted); margin: 8px 0; }
+.target summary { cursor: pointer; }
+.goal-steps { padding-left: 20px; margin: 7px 0 0; }
+.goal-steps li+li { margin-top: 4px; }
+.target-week { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 10px; }
+.target-week h4 { font-size: 14px; margin-bottom: 4px; }
+.target-week-list { list-style: none; padding: 0; margin: 0; }
+.target-week-list li { display: grid; padding: 3px 0; }
+.target-task { text-align: left; border: 0; padding: 0; min-height: 28px; background: transparent; color: var(--accent); width: fit-content; }
+.target-task:hover { text-decoration: underline; }
+.target footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+.target .counts { background: #faf4df; font-size: 13px; }
+.target input { width: 100px; }
+dialog { width: min(600px,calc(100% - 24px)); padding: 19px; max-height: 90vh; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); box-shadow: 0 18px 60px #241a1748; }
+dialog::backdrop { background: #211b1270; }
+.form { display: grid; gap: 11px; }
+.form label { display: grid; gap: 4px; font-weight: 700; }
+.form .fields>* { flex: 1; }
+.form fieldset { border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.form legend { font-weight: 700; }
+.form fieldset label { display: flex; align-items: start; gap: 7px; padding-block: 3px; font-size: 13px; font-weight: 500; }
+.form fieldset input { margin-top: 4px; }
+.checks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.dialog-footer { display: flex; justify-content: end; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.dialog-footer .danger { margin-right: auto; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 24px); }
+  .head { min-height: 61px; }
+  main { padding-top: 14px; }
+  .hero { flex-direction: column; align-items: start; gap: 11px; }
+  .week { width: 100%; justify-content: start; }
+  .tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .tabs button { padding-inline: 6px; }
+  .stat { padding: 8px; }
+  .stat strong { font-size: 20px; }
+  .stat span { font-size: 11px; }
+  .targets { grid-template-columns: 1fr; }
+  .task { grid-template-columns: 20px minmax(0,1fr); gap: 7px; }
+  .task-actions { display: flex; align-items: center; gap: 6px; grid-column: 2; }
+  .task select { width: auto; max-width: 100%; }
+}
+@media (max-width: 410px) {
+  .wrap { width: calc(100% - 18px); }
+  .brand-title { padding-left: 7px; font-size: 12px; }
+  .brand, .head { gap: 6px; }
+  .head button, .tabs button { font-size: 13px; }
+  .tabs { gap: 3px; }
+  .tab-count { min-width: 22px; padding-inline: 4px; }
+  .filters input, .filters select { max-width: none; min-width: 115px; }
+  .stats { gap: 5px; }
+  .toolbar, .task { padding-inline: 10px; }
+  .checks { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -22,13 +190,31 @@ dialog{padding:20px;border:1px solid var(--line);border-radius:15px;width:min(57
 <div class="hero"><div><h1>Agenda Mingguan</h1><p id="period" class="muted"></p></div><div class="week"><button id="prev" aria-label="Minggu sebelumnya">‹</button><input type="date" id="week" aria-label="Pilih tanggal dalam minggu kerja"><button id="next" aria-label="Minggu berikutnya">›</button><button class="ghost" id="current">Minggu ini</button></div></div>
 <div id="setup" class="panel setup" hidden><strong>Data dashboard</strong><p>Buka tautan akses pribadi untuk memuat tugas mingguan, Goals, dan KPI.</p></div>
 <p id="notice" class="notice" role="status" aria-live="polite"></p>
-<div class="stats" id="stats" aria-label="Filter ringkasan tugas"></div>
-<nav class="tabs" aria-label="Tampilan dashboard"><button data-view="tasks" aria-pressed="true">Tugas</button><button data-view="goals" aria-pressed="false">Goals</button><button data-view="kpis" aria-pressed="false">KPI</button></nav>
-<section id="tasks" class="panel" aria-label="Daftar tugas">
-<div class="toolbar"><div class="filters"><input type="search" id="search" placeholder="Cari tugas" aria-label="Cari tugas"><select id="targetFilter" aria-label="Filter target"></select></div><div class="actions"><button id="carry" title="Salin tugas terbuka dari minggu sebelumnya">Bawa tugas sebelumnya</button><button id="paste">Tempel daftar</button><button id="add" class="primary">+ Tugas</button></div></div>
-<div id="taskList"></div></section>
-<section id="goals" aria-label="Daftar Goals" hidden></section>
-<section id="kpis" aria-label="Daftar KPI" hidden></section>
+<nav class="tabs" aria-label="Tampilan dashboard">
+  <button data-view="strategy" aria-pressed="true">Dari Goals &amp; KPI <span id="strategyCount" class="tab-count">0</span></button>
+  <button data-view="other" aria-pressed="false">Pekerjaan Lainnya <span id="otherCount" class="tab-count">0</span></button>
+  <button data-view="goals" aria-pressed="false">Goals</button>
+  <button data-view="kpis" aria-pressed="false">KPI</button>
+</nav>
+<section id="tasks" class="work-area" aria-label="Daftar tugas">
+  <div class="stats" id="stats" aria-label="Filter status pekerjaan"></div>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="search" id="search" placeholder="Cari tugas" aria-label="Cari tugas">
+        <select id="targetFilter" aria-label="Filter target"></select>
+      </div>
+      <div class="actions">
+        <button id="carry" title="Salin tugas terbuka dari minggu sebelumnya">Bawa dari minggu lalu</button>
+        <button id="paste" title="Tambahkan daftar ke Pekerjaan Lainnya">Tempel daftar</button>
+        <button id="add" class="primary">+ Tugas</button>
+      </div>
+    </div>
+    <div id="taskList"></div>
+  </div>
+</section>
+<section id="goals" class="reference-area" aria-label="Daftar Goals" hidden></section>
+<section id="kpis" class="reference-area" aria-label="Daftar KPI" hidden></section>
 </main>
 <dialog id="taskDialog" aria-labelledby="taskHeading">
 <form id="taskForm" class="form">
@@ -68,7 +254,7 @@ let filter = 'all';
 let search = '';
 let linked = '';
 const requestedView = new URLSearchParams(location.search).get('tab');
-let view = ['goals','kpis'].includes(requestedView) ? requestedView : 'tasks';
+let view = ['strategy','other','goals','kpis'].includes(requestedView) ? requestedView : 'strategy';
 let editing = '';
 let month = state.week.slice(0,7);
 let storageFailed = false;
@@ -126,6 +312,16 @@ function sourceLink(url,label,row){
   return a;
 }
 function weekly(){return state.data.tasks.filter(task => task.week === state.week);}
+const isWorkView = name => name==='strategy' || name==='other';
+const taskView = task => task.autoRule || task.goals.length || task.kpis.length ? 'strategy' : 'other';
+function workTasks(weekTasks){
+  return weekTasks.filter(task => taskView(task)===view);
+}
+function resetTaskFilters(){
+  filter='all';
+  search='';
+  linked='';
+}
 function updateStatus(task,status){
   task.status = status;
   save();
@@ -141,7 +337,8 @@ function statusPicker(value){
 function showView(nextView){
   view = nextView;
   document.querySelectorAll('[data-view]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.view === view)));
-  for(const id of ['tasks','goals','kpis']) byId(id).hidden = id !== view;
+  byId('tasks').hidden = !isWorkView(view);
+  for(const id of ['goals','kpis']) byId(id).hidden = id !== view;
   render();
 }
 function setWeek(value){
@@ -161,20 +358,34 @@ function render(){
   const {goals,kpis} = state.data;
   byId('setup').hidden = Boolean(goals.length && kpis.length && state.data.workPlan);
   const weekTasks = weekly();
-  const stats = [['all','Semua',weekTasks.length],['open','Terbuka',weekTasks.filter(t => t.status !== 'done').length],['waiting','Menunggu',weekTasks.filter(t => t.status === 'waiting').length],['done','Selesai',weekTasks.filter(t => t.status === 'done').length]];
+  const strategyCount = weekTasks.filter(task => taskView(task)==='strategy').length;
+  byId('strategyCount').textContent = strategyCount;
+  byId('otherCount').textContent = weekTasks.length-strategyCount;
+  if(!isWorkView(view)){
+    renderTargets(view,weekTasks);
+    return;
+  }
+  const works = workTasks(weekTasks);
+  const stats = [
+    ['all','Semua',works.length],
+    ['open','Terbuka',works.filter(t => t.status!=='done').length],
+    ['waiting','Menunggu',works.filter(t => t.status==='waiting').length],
+    ['done','Selesai',works.filter(t => t.status==='done').length]
+  ];
   byId('stats').replaceChildren(...stats.map(([id,label,total]) => {
-    const item = button('',() => {filter=id; showView('tasks');},'stat');
-    item.setAttribute('aria-pressed',String(filter===id && view==='tasks'));
+    const item = button('',() => {filter=id;render();},'stat');
+    item.dataset.statusFilter=id;
+    item.setAttribute('aria-pressed',String(filter===id));
     item.append(node('strong',total),node('span',label));
     return item;
   }));
-  if(view === 'tasks') renderTasks(weekTasks);
-  else renderTargets(view,weekTasks);
+  renderTasks(weekTasks);
 }
 function renderTasks(weekTasks){
   const {goals,kpis} = state.data;
   const targetFilter = byId('targetFilter');
-  targetFilter.replaceChildren(option('','Semua target'),option('none','Tanpa kaitan'));
+  targetFilter.hidden = view==='other';
+  targetFilter.replaceChildren(option('','Semua target'));
   for(const [label,list] of [['Goals',goals],['KPI',kpis]]){
     if(!list.length) continue;
     const group = node('optgroup');
@@ -184,16 +395,26 @@ function renderTasks(weekTasks){
   }
   targetFilter.value = linked;
   byId('search').value = search;
-  byId('carry').disabled = !carryCandidates(weekTasks).length;
-  const shown = weekTasks.filter(task => {
+  byId('carry').disabled = !carryCandidates(weekTasks).some(task => taskView(task)===view);
+  const works = workTasks(weekTasks);
+  const shown = works.filter(task => {
     const tags = [...task.goals,...task.kpis];
     const matchesStatus = filter === 'all' || (filter === 'open' ? task.status !== 'done' : task.status === filter);
-    const matchesTarget = !linked || (linked === 'none' ? tags.length === 0 : tags.includes(linked));
+    const matchesTarget = !linked || tags.includes(linked);
     return matchesStatus && matchesTarget && (task.title+' '+task.note).toLowerCase().includes(search.toLowerCase());
   }).sort((a,b) => Number(a.status==='done')-Number(b.status==='done') || (a.date || '9999').localeCompare(b.date || '9999') || (a.time || '99:99').localeCompare(b.time || '99:99'));
   const targets = new Map([...goals,...kpis].map(item => [item.id,item]));
   const today = dateInJakarta();
-  byId('taskList').replaceChildren(...shown.map(task => {
+  const groups = new Map();
+  for(const task of shown){
+    const groupId = task.status==='done' ? 'done' : (task.date || 'unscheduled');
+    if(!groups.has(groupId)){
+      const group = node('section',null,'task-group');
+      const heading = groupId==='done' ? 'Selesai' : groupId==='unscheduled' ? 'Tanpa jadwal'
+        : niceDate(groupId,{weekday:'long',day:'numeric',month:'long'});
+      group.append(node('h3',heading,'group-title'));
+      groups.set(groupId,group);
+    }
     const row = node('article',null,'task');
     const check = node('input');
     check.type = 'checkbox';
@@ -213,19 +434,35 @@ function renderTasks(weekTasks){
       tag.setAttribute('aria-label',id+' '+target.title);
       tags.append(tag);
     }
-    if(tags.childElementCount) body.append(tags);
     const overdue = task.status !== 'done' && task.date && task.date < today;
-    const when = node('time',task.date ? niceDate(task.date,{weekday:'short',day:'numeric',month:'short'})+(task.time ? ' · '+task.time : '') : 'Tanpa jadwal',overdue ? 'late' : '');
-    if(task.date) when.dateTime = task.date+(task.time ? 'T'+task.time+'+07:00' : '');
+    if(task.time || overdue || (groupId==='done' && task.date)){
+      const label = groupId==='done' && task.date
+        ? niceDate(task.date,{day:'numeric',month:'short'})+(task.time ? ' · '+task.time+' WIB' : '')
+        : [task.time ? task.time+' WIB' : '',overdue ? 'Lewat jadwal' : ''].filter(Boolean).join(' · ');
+      const when = node('time',label,overdue ? 'late' : '');
+      when.dateTime = task.date+(task.time ? 'T'+task.time+'+07:00' : '');
+      tags.prepend(when);
+    }
+    if(tags.childElementCount) body.append(tags);
     const select = statusPicker(task.status);
+    select.className='status';
+    select.dataset.status=task.status;
     select.setAttribute('aria-label','Status: '+task.title);
     select.addEventListener('change',() => updateStatus(task,select.value));
-    const edit = button('Edit',() => openTask(task));
+    const edit = button('Edit',() => openTask(task),'edit');
     edit.setAttribute('aria-label','Edit: '+task.title);
-    row.append(check,body,when,select,edit);
-    return row;
-  }));
-  if(!shown.length) byId('taskList').append(node('p',weekTasks.length ? 'Tidak ada tugas sesuai filter.' : 'Agenda minggu ini masih kosong.', 'empty muted'));
+    const actions = node('div',null,'task-actions');
+    actions.append(select,edit);
+    row.append(check,body,actions);
+    groups.get(groupId).append(row);
+  }
+  byId('taskList').replaceChildren(...groups.values());
+  if(!shown.length){
+    const message = works.length ? 'Tidak ada tugas sesuai filter.'
+      : view==='strategy' ? 'Belum ada tugas yang terkait Goals atau KPI untuk minggu ini.'
+      : 'Belum ada pekerjaan tambahan untuk minggu ini.';
+    byId('taskList').append(node('p',message,'empty muted'));
+  }
 }
 function renderTargets(kind,weekTasks){
   const isKpi = kind === 'kpis';
@@ -281,7 +518,7 @@ function renderTargets(kind,weekTasks){
     card.append(work);
     const footer = node('footer');
     if(related.length){
-      footer.append(button('Lihat di agenda',() => {linked=target.id;search='';filter='all';showView('tasks');},'counts'));
+      footer.append(button('Lihat di agenda',() => {resetTaskFilters();linked=target.id;showView('strategy');},'counts'));
     }
     footer.append(sourceLink(state.data.sources[kind],'Lihat di sheet',target.row));
     card.append(footer);
@@ -371,7 +608,7 @@ function readLines(text){
 try{
   const saved = localStorage.getItem(key);
   if(saved) state = validate(JSON.parse(saved));
-}catch{say('Data sebelumnya tidak bisa dimuat. Impor backup untuk memulihkannya.');}
+}catch{say('Data yang tersimpan belum bisa dibaca. Buka tautan akses pribadi untuk memuat dashboard.');}
 month = state.week.slice(0,7);
 const statusControl = byId('status');
 statusControl.append(...statusPicker('todo').options);
@@ -381,7 +618,7 @@ byId('current').onclick = () => setWeek(dateInJakarta());
 byId('week').onchange = event => setWeek(event.target.value);
 byId('search').oninput = event => {search=event.target.value;renderTasks(weekly());};
 byId('targetFilter').onchange = event => {linked=event.target.value;renderTasks(weekly());};
-document.querySelectorAll('[data-view]').forEach(tab => tab.onclick = () => showView(tab.dataset.view));
+document.querySelectorAll('[data-view]').forEach(tab => tab.onclick = () => {resetTaskFilters();showView(tab.dataset.view);});
 document.querySelectorAll('[data-close]').forEach(close => close.onclick = () => close.closest('dialog').close());
 byId('add').onclick = () => openTask();
 byId('paste').onclick = () => {byId('pasteForm').reset();byId('pasteDialog').showModal();};
@@ -396,7 +633,7 @@ byId('pasteForm').onsubmit = event => {
   });
   byId('pasteDialog').close();
   state.data.tasks.push(...tasks);
-  if(tasks.length){filter='all';search='';linked='';render();}
+  if(tasks.length){resetTaskFilters();showView('other');}
   if(save()) say(tasks.length ? tasks.length+' tugas ditambahkan.' : 'Tidak ada tugas baru untuk ditambahkan.');
 };
 byId('taskForm').onsubmit = event => {
@@ -408,9 +645,12 @@ byId('taskForm').onsubmit = event => {
   const task = state.data.tasks.find(item => item.id === editing) || newTask();
   const fields = new FormData(byId('taskForm'));
   Object.assign(task,{title,date,time,status:byId('status').value,note:byId('note').value.trim(),goals:fields.getAll('goals'),kpis:fields.getAll('kpis')});
-  if(!editing){state.data.tasks.push(task);filter='all';search='';linked='';}
+  if(!editing) state.data.tasks.push(task);
   byId('taskDialog').close();
-  render();
+  if(isWorkView(view)){
+    resetTaskFilters();
+    showView(taskView(task));
+  }else render();
   if(save()) say('Tugas disimpan.');
 };
 byId('delete').onclick = () => {
@@ -421,9 +661,9 @@ byId('delete').onclick = () => {
   if(save()) say('Tugas dihapus.');
 };
 byId('carry').onclick = () => {
-  const tasks = carryCandidates(weekly());
+  const tasks = carryCandidates(weekly()).filter(task => taskView(task)===view);
   for(const task of tasks) state.data.tasks.push({...task,id:crypto.randomUUID(),week:state.week,date:'',time:'',carryFrom:task.id});
-  filter='all';search='';linked='';
+  resetTaskFilters();
   render();
   if(save()) say(tasks.length+' tugas terbuka disalin. Isi jadwal baru bila perlu.');
 };
